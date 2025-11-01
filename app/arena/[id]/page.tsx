@@ -1,6 +1,6 @@
 "use client"
 
-import { use, useState, useEffect, useRef } from "react"
+import { use, useState, useEffect, useRef, useCallback } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -405,11 +405,11 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
   const [leftPanelWidth, setLeftPanelWidth] = useState(50)
   const [isResizing, setIsResizing] = useState(false)
 
-  // Format code with proper indentation
-  const formatCode = () => {
-    if (!code) return
+  // Format code with proper indentation - helper function that accepts a string
+  const formatCodeString = useCallback((codeToFormat: string): string => {
+    if (!codeToFormat) return codeToFormat
     
-    const lines = code.split('\n')
+    const lines = codeToFormat.split('\n')
     let indentLevel = 0
     const indentSize = 4 // Use 4 spaces for indentation
     const formattedLines: string[] = []
@@ -473,13 +473,22 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
       }
     }
     
-    setCode(formattedLines.join('\n'))
+    return formattedLines.join('\n')
+  }, [])
+
+  // Format code button handler - uses current code state
+  const formatCode = () => {
+    if (!code) return
+    const formatted = formatCodeString(code)
+    setCode(formatted)
   }
 
   // Update code template and test cases when problem loads
   useEffect(() => {
     if (problem) {
-      setCode(getProblemTemplate(problemId, language, problem))
+      const template = getProblemTemplate(problemId, language, problem)
+      const formattedTemplate = formatCodeString(template)
+      setCode(formattedTemplate)
       setTestCases(
         problem.testCases.map((tc) => ({
           id: tc.id,
@@ -845,14 +854,17 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
             <div className="flex flex-wrap items-center gap-2 sm:gap-4 min-w-0">
               {/* Language Selector */}
               <div className="flex items-center gap-2">
-                <label className="text-sm font-semibold text-black dark:text-white">Language:</label>
                 <select
                   value={language}
                   onChange={(e) => {
                     const newLanguage = e.target.value
                     setLanguage(newLanguage)
-                    // Update code with template for new language
-                    setCode(getProblemTemplate(problemId, newLanguage, problem))
+                    // Update code with template for new language and format it
+                    if (problem) {
+                      const template = getProblemTemplate(problemId, newLanguage, problem)
+                      const formattedTemplate = formatCodeString(template)
+                      setCode(formattedTemplate)
+                    }
                   }}
                   className="px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-black dark:text-white text-sm font-medium hover:border-orange-500 dark:hover:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500 dark:focus:ring-orange-400 transition-colors"
                 >
@@ -880,7 +892,6 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
 
               {/* Font Size Control */}
               <div className="flex items-center gap-2">
-                <label className="text-sm font-semibold text-black dark:text-white">Size:</label>
                 <div className="flex items-center gap-1 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900">
                   <button
                     onClick={() => setFontSize(Math.max(10, fontSize - 1))}
@@ -908,20 +919,19 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
               {/* Format Code Button */}
               <button
                 onClick={formatCode}
-                className="px-3 py-1.5 text-sm font-semibold text-black dark:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-700 rounded-lg transition-colors flex items-center gap-2"
+                className="p-2 text-sm font-semibold text-black dark:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-700 rounded-lg transition-colors flex items-center justify-center"
                 title="Format code with proper indentation"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
-                Format
               </button>
             </div>
 
             {/* Action Buttons */}
             <div className="flex gap-3 shrink-0">
-              <Button
+              <button
                 onClick={(e) => {
                   e.preventDefault()
                   e.stopPropagation()
@@ -930,11 +940,21 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                   }
                 }}
                 disabled={isRunning || isSubmitting || executionRef.current}
-                className="bg-gray-800 hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="p-2 bg-gray-800 hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                title={isRunning ? "Running..." : "Run Tests"}
               >
-                {isRunning ? "Running..." : "Run Tests"}
-              </Button>
-              <Button
+                {isRunning ? (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-spin">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                  </svg>
+                ) : (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                )}
+              </button>
+              <button
                 onClick={(e) => {
                   e.preventDefault()
                   e.stopPropagation()
@@ -943,15 +963,30 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                   }
                 }}
                 disabled={isSubmitting || submitted || isRunning || executionRef.current}
-                className="bg-orange-600 hover:bg-orange-700 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="p-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                title={isSubmitting ? "Submitting..." : submitted ? "Submitted ✓" : "Submit"}
               >
-                {isSubmitting ? "Submitting..." : submitted ? "Submitted ✓" : "Submit"}
-              </Button>
+                {isSubmitting ? (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-spin">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                  </svg>
+                ) : submitted ? (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                ) : (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                )}
+              </button>
             </div>
           </div>
 
           {/* Code Editor */}
-          <div className="flex-1 overflow-hidden min-h-0">
+          <div className="flex-1 overflow-hidden min-h-0" style={{ cursor: "text" }}>
             <CodeEditor value={code} onChange={setCode} language={language} fontSize={fontSize} />
           </div>
         </div>
@@ -995,12 +1030,16 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
               >
                 Test Cases
               </TabsTrigger>
-              <TabsTrigger
-                value="results"
-                className="rounded-none border-b-2 border-transparent px-6 py-3 text-sm font-semibold data-[state=active]:border-orange-600 data-[state=active]:text-orange-600 dark:data-[state=active]:text-orange-400 dark:data-[state=active]:border-orange-400"
-              >
-                Results
-              </TabsTrigger>
+              {(submitted || isSubmitting) && (
+                <TabsTrigger
+                  value="results"
+                  className="rounded-none border-b-2 border-transparent px-6 py-3 text-sm font-semibold data-[state=active]:border-orange-600 data-[state=active]:text-orange-600 dark:data-[state=active]:text-orange-400 dark:data-[state=active]:border-orange-400"
+                >
+                  {submitted && executionResult && executionResult.status === "Accepted" ? "Accepted" : 
+                   (executionResult && executionResult.status !== "Accepted") || (submitted && !executionResult) ? "Wrong Answer" : 
+                   "Results"}
+                </TabsTrigger>
+              )}
             </TabsList>
 
             {/* Tab Content */}
@@ -1065,6 +1104,17 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                   )}
                 </div>
 
+                {/* Empty State - Show before any test cases are run */}
+                {testCases.length === 0 && !isRunning && (
+                  <div className="flex items-center justify-center py-12">
+                    <div className="text-center">
+                      <p className="text-gray-600 dark:text-gray-400">
+                        Click "Run Tests" to see test case results
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 {/* Loading State */}
                 {isRunning && testCases.length === 0 && (
                   <div className="flex items-center justify-center py-12">
@@ -1075,8 +1125,10 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                   </div>
                 )}
 
-                <div className="space-y-3">
-                  {testCases.map((testCase) => (
+                {/* Only show test cases after they've been executed - limit to 2-3 visible test cases */}
+                {testCases.length > 0 && (
+                  <div className="space-y-3">
+                    {testCases.filter(tc => !tc.isHidden).slice(0, 3).map((testCase) => (
                     <div
                       key={testCase.id}
                       className={`border rounded-lg p-4 transition-all ${
@@ -1184,11 +1236,16 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                       </div>
                     </div>
                   ))}
-                </div>
+                  </div>
+                )}
             </TabsContent>
 
             <TabsContent value="results" className="h-full m-0 p-6 overflow-y-auto min-h-0">
-                <h2 className="text-lg font-bold text-black dark:text-white mb-4">Execution Results</h2>
+                <h2 className="text-lg font-bold text-black dark:text-white mb-4">
+                  {submitted && executionResult && executionResult.status === "Accepted" ? "Accepted" : 
+                   (executionResult && executionResult.status !== "Accepted") || (submitted && !executionResult) ? "Wrong Answer" : 
+                   "Execution Results"}
+                </h2>
 
                 {/* Loading State */}
                 {isSubmitting && testCases.length === 0 && !executionOutput && !executionError && (
@@ -1231,7 +1288,8 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                       </p>
                     </div>
                     <div className="space-y-3">
-                      {testCases.slice(0, 10).map((testCase) => (
+                      {/* Show only 2-3 visible test cases in Results */}
+                      {testCases.filter(tc => !tc.isHidden).slice(0, 3).map((testCase) => (
                         <div
                           key={testCase.id}
                           className={`border rounded-lg p-4 ${
@@ -1240,7 +1298,7 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                               : "bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-800"
                           }`}
                         >
-                          <div className="flex items-start justify-between mb-2">
+                          <div className="flex items-center justify-between">
                             <span className="text-sm font-semibold text-black dark:text-white">
                               {testCase.isHidden ? "Hidden Test Case" : `Test Case ${testCase.id}`}
                             </span>
@@ -1254,56 +1312,41 @@ export default function ArenaPage({ params }: { params: Promise<{ id: string }> 
                               {testCase.passed ? "✓ PASSED" : "✗ FAILED"}
                             </span>
                           </div>
-                          
-                          {/* Expected vs Actual Comparison - Only show for non-hidden test cases */}
-                          {testCase.passed !== undefined && !testCase.isHidden && (
-                            <div className="grid grid-cols-2 gap-2 mt-3">
-                              <div className={`p-2 rounded border ${
-                                testCase.passed 
-                                  ? "bg-green-100 dark:bg-green-900 border-green-300 dark:border-green-700" 
-                                  : "bg-red-100 dark:bg-red-900 border-red-300 dark:border-red-700"
-                              }`}>
-                                <p className="text-xs font-semibold text-black dark:text-white mb-1">
-                                  ✓ Expected:
-                                </p>
-                                <p className="text-xs text-gray-800 dark:text-gray-200 font-mono break-all">
-                                  {testCase.expected || "N/A"}
-                                </p>
-                              </div>
-                              
-                              <div className={`p-2 rounded border ${
-                                testCase.passed 
-                                  ? "bg-green-100 dark:bg-green-900 border-green-300 dark:border-green-700" 
-                                  : "bg-yellow-100 dark:bg-yellow-900 border-yellow-300 dark:border-yellow-700"
-                              }`}>
-                                <p className={`text-xs font-semibold mb-1 ${
-                                  testCase.passed 
-                                    ? "text-green-700 dark:text-green-300" 
-                                    : "text-yellow-700 dark:text-yellow-300"
-                                }`}>
-                                  {testCase.passed ? "✓ Got:" : "✗ Got:"}
-                                </p>
-                                <p className="text-xs text-gray-800 dark:text-gray-200 font-mono break-all">
-                                  {testCase.output || "No output"}
-                                </p>
-                              </div>
-                            </div>
-                          )}
-                          
-                          {/* For hidden test cases, only show pass/fail status */}
-                          {testCase.passed !== undefined && testCase.isHidden && (
-                            <div className="mt-3">
-                              <p className="text-xs text-gray-600 dark:text-gray-400 italic">
-                                Hidden test case - input and output are not displayed
-                              </p>
-                            </div>
-                          )}
                         </div>
                       ))}
-                      {testCases.length > 10 && (
-                        <p className="text-xs text-gray-600 dark:text-gray-400 text-center">
-                          Showing first 10 test cases. Check "Test Cases" tab for all {testCases.length} results.
-                        </p>
+                      
+                      {/* Show summary of hidden test cases */}
+                      {testCases.filter(tc => tc.isHidden).length > 0 && (
+                        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                          <h4 className="text-sm font-semibold text-black dark:text-white mb-3">
+                            Hidden Test Cases
+                          </h4>
+                          <div className="space-y-2">
+                            {testCases.filter(tc => tc.isHidden).map((testCase) => (
+                              <div
+                                key={testCase.id}
+                                className={`flex items-center justify-between p-3 rounded border ${
+                                  testCase.passed
+                                    ? "bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800"
+                                    : "bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-800"
+                                }`}
+                              >
+                                <span className="text-sm font-semibold text-black dark:text-white">
+                                  Hidden Test Case {testCase.id}
+                                </span>
+                                <span
+                                  className={`text-xs font-bold ${
+                                    testCase.passed
+                                      ? "text-green-600 dark:text-green-400"
+                                      : "text-red-600 dark:text-red-400"
+                                  }`}
+                                >
+                                  {testCase.passed ? "✓ PASSED" : "✗ FAILED"}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       )}
                     </div>
                   </div>

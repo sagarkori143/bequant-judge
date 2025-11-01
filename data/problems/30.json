@@ -28,66 +28,22 @@
     "s and words[i] consist of lowercase English letters."
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "s = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]",
-      "expected": "[0,9]"
-    },
-    {
-      "id": 2,
-      "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"word\"]",
-      "expected": "[]"
-    },
-    {
-      "id": 3,
-      "input": "s = \"barfoofoobarthefoobarman\", words = [\"bar\",\"foo\",\"the\"]",
-      "expected": "[6,9,12]"
-    },
-    {
-      "id": 4,
-      "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"good\"]",
-      "expected": "[8]"
-    },
-    {
-      "id": 5,
-      "input": "s = \"a\", words = [\"a\"]",
-      "expected": "[0]"
-    },
-    {
-      "id": 6,
-      "input": "s = \"ab\", words = [\"ab\"]",
-      "expected": "[0]"
-    },
-    {
-      "id": 7,
-      "input": "s = \"aaa\", words = [\"a\",\"a\"]",
-      "expected": "[0,1]"
-    },
-    {
-      "id": 8,
-      "input": "s = \"foobar\", words = [\"foo\",\"bar\"]",
-      "expected": "[0]"
-    },
-    {
-      "id": 9,
-      "input": "s = \"foobarthebarfoo\", words = [\"foo\",\"bar\"]",
-      "expected": "[0,9]"
-    },
-    {
-      "id": 10,
-      "input": "s = \"lingmindraboofooowingdingbarrwingmonkeypoundcake\", words = [\"fooo\",\"barr\",\"wing\",\"ding\",\"wing\"]",
-      "expected": "[13]"
-    },
-    {
-      "id": 11,
-      "input": "s = \"ab\", words = [\"a\",\"b\"]",
-      "expected": "[0]"
-    },
-    {
-      "id": 12,
-      "input": "s = \"abcabc\", words = [\"abc\",\"abc\"]",
-      "expected": "[0]"
-    }
+    { "id": 1, "input": "s = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]", "expected": "[0,9]" },
+    { "id": 2, "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"word\"]", "expected": "[]" },
+    { "id": 3, "input": "s = \"barfoofoobarthefoobarman\", words = [\"bar\",\"foo\",\"the\"]", "expected": "[6,9,12]" },
+    { "id": 4, "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"good\"]", "expected": "[8]" },
+    { "id": 5, "input": "s = \"a\", words = [\"a\"]", "expected": "[0]" },
+    { "id": 6, "input": "s = \"ab\", words = [\"ab\"]", "expected": "[0]" },
+    { "id": 7, "input": "s = \"aaa\", words = [\"a\",\"a\"]", "expected": "[0,1]" },
+    { "id": 8, "input": "s = \"foobar\", words = [\"foo\",\"bar\"]", "expected": "[0]" },
+    { "id": 9, "input": "s = \"foobarthebarfoo\", words = [\"foo\",\"bar\"]", "expected": "[0,9]" },
+    { "id": 10, "input": "s = \"lingmindraboofooowingdingbarrwingmonkeypoundcake\", words = [\"fooo\",\"barr\",\"wing\",\"ding\",\"wing\"]", "expected": "[13]" },
+    { "id": 11, "input": "s = \"ab\", words = [\"a\",\"b\"]", "expected": "[0]" },
+    { "id": 12, "input": "s = \"abcabc\", words = [\"abc\",\"abc\"]", "expected": "[0]" }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findSubstring(string s, vector<string>& words) {\n        vector<int> res;\n        if (words.empty()) return res;\n        int wordLen = words[0].size();\n        int wordCount = words.size();\n        int totalLen = wordLen * wordCount;\n        if (s.size() < totalLen) return res;\n\n        unordered_map<string, int> wordFreq;\n        for (auto &w : words) wordFreq[w]++;\n\n        for (int i = 0; i < wordLen; i++) {\n            int left = i, count = 0;\n            unordered_map<string, int> seen;\n            for (int j = i; j + wordLen <= s.size(); j += wordLen) {\n                string w = s.substr(j, wordLen);\n                if (wordFreq.count(w)) {\n                    seen[w]++;\n                    count++;\n                    while (seen[w] > wordFreq[w]) {\n                        string leftWord = s.substr(left, wordLen);\n                        seen[leftWord]--;\n                        count--;\n                        left += wordLen;\n                    }\n                    if (count == wordCount) {\n                        res.push_back(left);\n                        string leftWord = s.substr(left, wordLen);\n                        seen[leftWord]--;\n                        count--;\n                        left += wordLen;\n                    }\n                } else {\n                    seen.clear();\n                    count = 0;\n                    left = j + wordLen;\n                }\n            }\n        }\n        return res;\n    }\n};\n\nint main() {\n    Solution sol;\n    vector<string> words = {\"foo\", \"bar\"};\n    string s = \"barfoothefoobarman\";\n    vector<int> ans = sol.findSubstring(s, words);\n    for (int i : ans) cout << i << ' ';\n    return 0;\n}",
+    "java": "import java.util.*;\nclass Solution {\n    public List<Integer> findSubstring(String s, String[] words) {\n        List<Integer> res = new ArrayList<>();\n        if (words.length == 0) return res;\n        int wordLen = words[0].length();\n        int wordCount = words.length;\n        int totalLen = wordLen * wordCount;\n        if (s.length() < totalLen) return res;\n\n        Map<String, Integer> wordFreq = new HashMap<>();\n        for (String w : words) wordFreq.put(w, wordFreq.getOrDefault(w, 0) + 1);\n\n        for (int i = 0; i < wordLen; i++) {\n            int left = i, count = 0;\n            Map<String, Integer> seen = new HashMap<>();\n            for (int j = i; j + wordLen <= s.length(); j += wordLen) {\n                String w = s.substring(j, j + wordLen);\n                if (wordFreq.containsKey(w)) {\n                    seen.put(w, seen.getOrDefault(w, 0) + 1);\n                    count++;\n                    while (seen.get(w) > wordFreq.get(w)) {\n                        String leftWord = s.substring(left, left + wordLen);\n                        seen.put(leftWord, seen.get(leftWord) - 1);\n                        count--;\n                        left += wordLen;\n                    }\n                    if (count == wordCount) {\n                        res.add(left);\n                        String leftWord = s.substring(left, left + wordLen);\n                        seen.put(leftWord, seen.get(leftWord) - 1);\n                        count--;\n                        left += wordLen;\n                    }\n                } else {\n                    seen.clear();\n                    count = 0;\n                    left = j + wordLen;\n                }\n            }\n        }\n        return res;\n    }\n\n    public static void main(String[] args) {\n        Solution sol = new Solution();\n        System.out.println(sol.findSubstring(\"barfoothefoobarman\", new String[]{\"foo\",\"bar\"}));\n    }\n}",
+    "python": "class Solution:\n    def findSubstring(self, s: str, words: list[str]) -> list[int]:\n        if not s or not words:\n            return []\n        word_len = len(words[0])\n        total_len = word_len * len(words)\n        word_freq = {}\n        for w in words:\n            word_freq[w] = word_freq.get(w, 0) + 1\n        res = []\n        for i in range(word_len):\n            left = i\n            count = 0\n            seen = {}\n            for j in range(i, len(s) - word_len + 1, word_len):\n                word = s[j:j+word_len]\n                if word in word_freq:\n                    seen[word] = seen.get(word, 0) + 1\n                    count += 1\n                    while seen[word] > word_freq[word]:\n                        left_word = s[left:left+word_len]\n                        seen[left_word] -= 1\n                        count -= 1\n                        left += word_len\n                    if count == len(words):\n                        res.append(left)\n                        left_word = s[left:left+word_len]\n                        seen[left_word] -= 1\n                        count -= 1\n                        left += word_len\n                else:\n                    seen.clear()\n                    count = 0\n                    left = j + word_len\n        return res\n\nif __name__ == '__main__':\n    sol = Solution()\n    print(sol.findSubstring('barfoothefoobarman', ['foo','bar']))"
+  }
 }

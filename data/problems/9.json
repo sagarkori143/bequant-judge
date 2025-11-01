@@ -25,71 +25,23 @@
     "-2^31 <= x <= 2^31 - 1"
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "x = 121",
-      "expected": "true"
-    },
-    {
-      "id": 2,
-      "input": "x = -121",
-      "expected": "false"
-    },
-    {
-      "id": 3,
-      "input": "x = 10",
-      "expected": "false"
-    },
-    {
-      "id": 4,
-      "input": "x = 0",
-      "expected": "true"
-    },
-    {
-      "id": 5,
-      "input": "x = 12321",
-      "expected": "true"
-    },
-    {
-      "id": 6,
-      "input": "x = 12345",
-      "expected": "false"
-    },
-    {
-      "id": 7,
-      "input": "x = 11",
-      "expected": "true"
-    },
-    {
-      "id": 8,
-      "input": "x = 1001",
-      "expected": "true"
-    },
-    {
-      "id": 9,
-      "input": "x = 1000",
-      "expected": "false"
-    },
-    {
-      "id": 10,
-      "input": "x = 999",
-      "expected": "true"
-    },
-    {
-      "id": 11,
-      "input": "x = 1221",
-      "expected": "true"
-    },
-    {
-      "id": 12,
-      "input": "x = 123321",
-      "expected": "true"
-    }
+    { "id": 1, "input": "x = 121", "expected": "true" },
+    { "id": 2, "input": "x = -121", "expected": "false" },
+    { "id": 3, "input": "x = 10", "expected": "false" },
+    { "id": 4, "input": "x = 0", "expected": "true" },
+    { "id": 5, "input": "x = 12321", "expected": "true" },
+    { "id": 6, "input": "x = 12345", "expected": "false" },
+    { "id": 7, "input": "x = 11", "expected": "true" },
+    { "id": 8, "input": "x = 1001", "expected": "true" },
+    { "id": 9, "input": "x = 1000", "expected": "false" },
+    { "id": 10, "input": "x = 999", "expected": "true" },
+    { "id": 11, "input": "x = 1221", "expected": "true" },
+    { "id": 12, "input": "x = 123321", "expected": "true" }
   ],
   "templates": {
-    "cpp": "#include <iostream>\n#include <string>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            bool isPalindrome(int x) {\n                // Write your solution here\n                return {};\n            }\n        }\n    };\n\n    int main() {\n        Solution solution;\n        string inputLine;\n        getline(cin, inputLine);\n\n        int x = 0;\n        size_t xStart = inputLine.find(\"x = \");\n        if (xStart != string::npos) {\n                xStart += 4;\n                size_t xEnd = inputLine.find(',', xStart);\n                if (xEnd == string::npos) xEnd = inputLine.length();\n                    stringstream ss(inputLine.substr(xStart, xEnd - xStart));\n                    ss >> x;\n                    return {};\n                }\n\n                bool result = solution.isPalindrome(x);\n                cout << (result ? \"true\" : \"false\") << endl;\n    }",
-    "python": "class Solution:\n    def isPalindrome(self, x):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            x_match = re.search(r'x = (-?\\d+)', input_line)\n            x = int(x_match.group(1)) if x_match else 0\n\n            result = solution.isPalindrome(x)\n            print(\"true\" if result else \"false\")",
-    "javascript": "class Solution {\n        isPalindrome(x) {\n            // Write your solution here\n            return false;\n\n        }\n\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const xMatch = inputLine.match(/x = (-?\\d+)/);\n    const x = xMatch ? parseInt(xMatch[1]) : 0;\n\n    const result = solution.isPalindrome(x);\n    console.log(result ? \"true\" : \"false\");\n\n    rl.close();\n});",
-    "java": "import java.util.*;\n\nclass Solution {\n        public boolean isPalindrome(int x) {\n            // Write your solution here\n            return false;\n\n        }\n\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n\n        String inputLine = scanner.nextLine();\n\n        int x = 0;\n        int xStart = inputLine.indexOf(\"x = \");\n        if (xStart != -1) {\n                xStart += 4;\n                int xEnd = inputLine.indexOf(',', xStart);\n                if (xEnd == -1) xEnd = inputLine.length();\n                x = Integer.parseInt(inputLine.substring(xStart, xEnd).trim());\n            }\n\n            boolean result = solution.isPalindrome(x);\n            System.out.println(result ? \"true\" : \"false\");\n\n            scanner.close();\n        }\n    }"
+    "cpp": "#include <iostream>\n#include <string>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPalindrome(int x) {\n        // Write your solution here\n        return false;\n    }\n};\n\nint main() {\n    Solution solution;\n    string inputLine;\n    getline(cin, inputLine);\n\n    int x = 0;\n    size_t xStart = inputLine.find(\"x = \");\n    if (xStart != string::npos) {\n        xStart += 4;\n        stringstream ss(inputLine.substr(xStart));\n        ss >> x;\n    }\n\n    bool result = solution.isPalindrome(x);\n    cout << (result ? \"true\" : \"false\") << endl;\n    return 0;\n}",
+    "python": "class Solution:\n    def isPalindrome(self, x):\n        # Write your solution here\n        return False\n\nif __name__ == \"__main__\":\n    import re\n    solution = Solution()\n    input_line = input().strip()\n    x_match = re.search(r'x = (-?\\d+)', input_line)\n    x = int(x_match.group(1)) if x_match else 0\n    result = solution.isPalindrome(x)\n    print(\"true\" if result else \"false\")",
+    "javascript": "class Solution {\n    isPalindrome(x) {\n        // Write your solution here\n        return false;\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const xMatch = inputLine.match(/x = (-?\\d+)/);\n    const x = xMatch ? parseInt(xMatch[1]) : 0;\n    const result = solution.isPalindrome(x);\n    console.log(result ? \"true\" : \"false\");\n    rl.close();\n});",
+    "java": "import java.util.*;\n\nclass Solution {\n    public boolean isPalindrome(int x) {\n        // Write your solution here\n        return false;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n        String inputLine = scanner.nextLine();\n\n        int x = 0;\n        int xStart = inputLine.indexOf(\"x = \");\n        if (xStart != -1) {\n            xStart += 4;\n            x = Integer.parseInt(inputLine.substring(xStart).trim());\n        }\n\n        boolean result = solution.isPalindrome(x);\n        System.out.println(result ? \"true\" : \"false\");\n        scanner.close();\n    }\n}"
   }
 }

@@ -7,18 +7,15 @@
   "examples": [
     {
       "input": "s = \"III\"",
-      "output": "3",
-      "explanation": ""
+      "output": "3"
     },
     {
       "input": "s = \"LVIII\"",
-      "output": "58",
-      "explanation": "L = 50, V = 5, III = 3."
+      "output": "58"
     },
     {
       "input": "s = \"MCMXCIV\"",
-      "output": "1994",
-      "explanation": "M = 1000, CM = 900, XC = 90 and IV = 4."
+      "output": "1994"
     }
   ],
   "constraints": [
@@ -27,71 +24,23 @@
     "It is guaranteed that s is a valid roman numeral in the range [1, 3999]."
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "s = \"III\"",
-      "expected": "3"
-    },
-    {
-      "id": 2,
-      "input": "s = \"LVIII\"",
-      "expected": "58"
-    },
-    {
-      "id": 3,
-      "input": "s = \"MCMXCIV\"",
-      "expected": "1994"
-    },
-    {
-      "id": 4,
-      "input": "s = \"I\"",
-      "expected": "1"
-    },
-    {
-      "id": 5,
-      "input": "s = \"IV\"",
-      "expected": "4"
-    },
-    {
-      "id": 6,
-      "input": "s = \"IX\"",
-      "expected": "9"
-    },
-    {
-      "id": 7,
-      "input": "s = \"XXVII\"",
-      "expected": "27"
-    },
-    {
-      "id": 8,
-      "input": "s = \"XLIX\"",
-      "expected": "49"
-    },
-    {
-      "id": 9,
-      "input": "s = \"XCIV\"",
-      "expected": "94"
-    },
-    {
-      "id": 10,
-      "input": "s = \"MMMCMXCIX\"",
-      "expected": "3999"
-    },
-    {
-      "id": 11,
-      "input": "s = \"M\"",
-      "expected": "1000"
-    },
-    {
-      "id": 12,
-      "input": "s = \"MMMDCCCLXXXVIII\"",
-      "expected": "3888"
-    }
+    { "id": 1, "input": "s = \"III\"", "expected": "3" },
+    { "id": 2, "input": "s = \"LVIII\"", "expected": "58" },
+    { "id": 3, "input": "s = \"MCMXCIV\"", "expected": "1994" },
+    { "id": 4, "input": "s = \"I\"", "expected": "1" },
+    { "id": 5, "input": "s = \"IV\"", "expected": "4" },
+    { "id": 6, "input": "s = \"IX\"", "expected": "9" },
+    { "id": 7, "input": "s = \"XXVII\"", "expected": "27" },
+    { "id": 8, "input": "s = \"XLIX\"", "expected": "49" },
+    { "id": 9, "input": "s = \"XCIV\"", "expected": "94" },
+    { "id": 10, "input": "s = \"MMMCMXCIX\"", "expected": "3999" },
+    { "id": 11, "input": "s = \"M\"", "expected": "1000" },
+    { "id": 12, "input": "s = \"MMMDCCCLXXXVIII\"", "expected": "3888" }
   ],
   "templates": {
-    "cpp": "#include <iostream>\n#include <string>\n#include <unordered_map>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            int romanToInt(string& s) {\n                // Write your solution here\n                return {};\n            }, {'V', 5}, {'X', 10}, {'L', 50},\n            {'C', 100}, {'D', 500}, {'M', 1000}\n        };\n\n        int result = 0;\n        for (int i = 0; i < s.length(); i++) {\n                if (i < s.length() - 1 && romanMap[s[i]] < romanMap[s[i + 1]]) {\n                        result -= romanMap[s[i]];\n                    } else {\n                    result += romanMap[s[i]];\n                }\n            }\n        }\n    };\n\n    int main() {\n        Solution solution;\n        string inputLine;\n        getline(cin, inputLine);\n\n        string s;\n        size_t sStart = inputLine.find(\"s = \\\"\");\n        if (sStart != string::npos) {\n                sStart += 5;\n                size_t sEnd = inputLine.find('\\\"', sStart);\n                if (sEnd != string::npos) s = inputLine.substr(sStart, sEnd - sStart);\n                    return 0;\n                }\n\n                int result = solution.romanToInt(s);\n                cout << result << endl;\n    }",
-    "python": "class Solution:\n    def romanToInt(self, s):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            s_match = re.search(r's = \"(.*?)\"', input_line)\n            s = s_match.group(1) if s_match else \"\"\n\n            result = solution.romanToInt(s)\n            print(result)",
-    "javascript": "class Solution {\n        romanToInt(s) {\n            // Write your solution here\n            return 0;\n\n        };\n\n        let result = 0;\n        for (let i = 0; i < s.length; i++) {\n                if (i < s.length - 1 && romanMap[s[i]] < romanMap[s[i + 1]]) {\n                        result -= romanMap[s[i]];\n                    } else {\n                    result += romanMap[s[i]];\n                }\n            }\n\n        }\n    }\n\n    const readline = require('readline');\n    const rl = readline.createInterface({\n        input: process.stdin,\n        output: process.stdout\n    });\n\n    rl.on('line', (inputLine) => {\n        const solution = new Solution();\n        const sMatch = inputLine.match(/s = \"(.*?)\"/);\n        const s = sMatch ? sMatch[1] : \"\";\n\n        const result = solution.romanToInt(s);\n        console.log(result);\n\n        rl.close();\n    });",
-    "java": "import java.util.*;\n\nclass Solution {\n        public int romanToInt(String s) {\n            // Write your solution here\n            return 0;\n\n        }\n\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n\n        String inputLine = scanner.nextLine();\n\n        String s = \"\";\n        int sStart = inputLine.indexOf(\"s = \\\"\");\n        if (sStart != -1) {\n                sStart += 5;\n                int sEnd = inputLine.indexOf('\\\"', sStart);\n                if (sEnd != -1) s = inputLine.substring(sStart, sEnd);\n            }\n\n            int result = solution.romanToInt(s);\n            System.out.println(result);\n\n            scanner.close();\n        }\n    }"
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int romanToInt(string s) {\n        // Write your solution here\n        return 0;\n    }\n};\n\nint main() {\n    Solution solution;\n    string inputLine;\n    getline(cin, inputLine);\n\n    string s;\n    size_t start = inputLine.find(\"s = \\\"\");\n    if (start != string::npos) {\n        start += 5;\n        size_t end = inputLine.find('\"', start);\n        if (end != string::npos)\n            s = inputLine.substr(start, end - start);\n    }\n\n    cout << solution.romanToInt(s);\n    return 0;\n}",
+    "python": "class Solution:\n    def romanToInt(self, s):\n        # Write your solution here\n        return 0\n\nif __name__ == \"__main__\":\n    import re\n    line = input().strip()\n    match = re.search(r's = \"(.*?)\"', line)\n    s = match.group(1) if match else \"\"\n    print(Solution().romanToInt(s))",
+    "javascript": "class Solution {\n    romanToInt(s) {\n        // Write your solution here\n        return 0;\n    }\n}\n\nconst rl = require('readline').createInterface({ input: process.stdin, output: process.stdout });\nrl.on('line', line => {\n    const match = line.match(/s = \\\"(.*?)\\\"/);\n    const s = match ? match[1] : '';\n    console.log(new Solution().romanToInt(s));\n    rl.close();\n});",
+    "java": "import java.util.*;\n\nclass Solution {\n    public int romanToInt(String s) {\n        // Write your solution here\n        return 0;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String line = sc.nextLine();\n        int start = line.indexOf(\"s = \\\"\");\n        String s = \"\";\n        if (start != -1) {\n            start += 5;\n            int end = line.indexOf('\"', start);\n            if (end != -1) s = line.substring(start, end);\n        }\n        System.out.println(new Solution().romanToInt(s));\n    }\n}"
   }
 }

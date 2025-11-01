@@ -25,71 +25,26 @@
     "1 <= num <= 3999"
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "num = 3",
-      "expected": "\"III\""
-    },
-    {
-      "id": 2,
-      "input": "num = 58",
-      "expected": "\"LVIII\""
-    },
-    {
-      "id": 3,
-      "input": "num = 1994",
-      "expected": "\"MCMXCIV\""
-    },
-    {
-      "id": 4,
-      "input": "num = 1",
-      "expected": "\"I\""
-    },
-    {
-      "id": 5,
-      "input": "num = 4",
-      "expected": "\"IV\""
-    },
-    {
-      "id": 6,
-      "input": "num = 9",
-      "expected": "\"IX\""
-    },
-    {
-      "id": 7,
-      "input": "num = 27",
-      "expected": "\"XXVII\""
-    },
-    {
-      "id": 8,
-      "input": "num = 49",
-      "expected": "\"XLIX\""
-    },
-    {
-      "id": 9,
-      "input": "num = 94",
-      "expected": "\"XCIV\""
-    },
-    {
-      "id": 10,
-      "input": "num = 3999",
-      "expected": "\"MMMCMXCIX\""
-    },
-    {
-      "id": 11,
-      "input": "num = 1000",
-      "expected": "\"M\""
-    },
-    {
-      "id": 12,
-      "input": "num = 3888",
-      "expected": "\"MMMDCCCLXXXVIII\""
-    }
+    { "id": 1, "input": "num = 3", "expected": "\"III\"" },
+    { "id": 2, "input": "num = 58", "expected": "\"LVIII\"" },
+    { "id": 3, "input": "num = 1994", "expected": "\"MCMXCIV\"" },
+    { "id": 4, "input": "num = 1", "expected": "\"I\"" },
+    { "id": 5, "input": "num = 4", "expected": "\"IV\"" },
+    { "id": 6, "input": "num = 9", "expected": "\"IX\"" },
+    { "id": 7, "input": "num = 27", "expected": "\"XXVII\"" },
+    { "id": 8, "input": "num = 49", "expected": "\"XLIX\"" },
+    { "id": 9, "input": "num = 94", "expected": "\"XCIV\"" },
+    { "id": 10, "input": "num = 3999", "expected": "\"MMMCMXCIX\"" },
+    { "id": 11, "input": "num = 1000", "expected": "\"M\"" },
+    { "id": 12, "input": "num = 3888", "expected": "\"MMMDCCCLXXXVIII\"" }
   ],
   "templates": {
-    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            string intToRoman(int num) {\n                // Write your solution here\n                return {};\n            }, {900, \"CM\"}, {500, \"D\"}, {400, \"CD\"},\n            {100, \"C\"}, {90, \"XC\"}, {50, \"L\"}, {40, \"XL\"},\n            {10, \"X\"}, {9, \"IX\"}, {5, \"V\"}, {4, \"IV\"}, {1, \"I\"}\n        };\n\n        string result = \"\";\n        for (auto& [value, symbol] : values) {\n                while (num >= value) {\n                        result += symbol;\n                        num -= value;\n                    }\n                }\n            }\n        };\n\n        int main() {\n            Solution solution;\n            string inputLine;\n            getline(cin, inputLine);\n\n            int num = 0;\n            size_t numStart = inputLine.find(\"num = \");\n            if (numStart != string::npos) {\n                    numStart += 6;\n                    size_t numEnd = inputLine.find(',', numStart);\n                    if (numEnd == string::npos) numEnd = inputLine.length();\n                        stringstream ss(inputLine.substr(numStart, numEnd - numStart));\n                        ss >> num;\n                        return {};\n                    }\n\n                    string result = solution.intToRoman(num);\n                    cout << \"\\\"\" << result << \"\\\"\" << endl;\n    }",
-    "python": "class Solution:\n    def intToRoman(self, num):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            num_match = re.search(r'num = (\\d+)', input_line)\n            num = int(num_match.group(1)) if num_match else 0\n\n            result = solution.intToRoman(num)\n            print(f'\"{result}\"')",
-    "javascript": "class Solution {\n        intToRoman(num) {\n            // Write your solution here\n            return \"\";\n\n        }\n\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const numMatch = inputLine.match(/num = (\\d+)/);\n    const num = numMatch ? parseInt(numMatch[1]) : 0;\n\n    const result = solution.intToRoman(num);\n    console.log(`\"${result}\"`);\n\n    rl.close();\n});",
-    "java": "import java.util.*;\n\nclass Solution {\n        public String intToRoman(int num) {\n            // Write your solution here\n            return \"\";\n\n        };\n        String[] symbols = {\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\"};\n\n        StringBuilder result = new StringBuilder();\n        for (int i = 0; i < values.length; i++) {\n                while (num >= values[i]) {\n                        result.append(symbols[i]);\n                        num -= values[i];\n                    }\n                }\n\n            }\n        }\n\n        public class Main {\n            public static void main(String[] args) {\n                Solution solution = new Solution();\n                Scanner scanner = new Scanner(System.in);\n\n                String inputLine = scanner.nextLine();\n\n                int num = 0;\n                int numStart = inputLine.indexOf(\"num = \");\n                if (numStart != -1) {\n                        numStart += 6;\n                        int numEnd = inputLine.indexOf(',', numStart);\n                        if (numEnd == -1) numEnd = inputLine.length();\n                        num = Integer.parseInt(inputLine.substring(numStart, numEnd).trim());\n                    }\n\n                    String result = solution.intToRoman(num);\n                    System.out.println(\"\\\"\" + result + \"\\\"\");\n\n                    scanner.close();\n                }\n            }"
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\npublic:\n    string intToRoman(int num) {\n        // Write your solution here\n        return \"\";\n    }\n};\n\nint main() {\n    Solution solution;\n    string inputLine;\n    getline(cin, inputLine);\n\n    int num = 0;\n    size_t start = inputLine.find(\"num = \");\n    if (start != string::npos) {\n        start += 6;\n        stringstream ss(inputLine.substr(start));\n        ss >> num;\n    }\n\n    cout << \"\\\"\" << solution.intToRoman(num) << \"\\\"\" << endl;\n    return 0;\n}",
+
+    "python": "class Solution:\n    def intToRoman(self, num):\n        # Write your solution here\n        return \"\"\n\nif __name__ == '__main__':\n    solution = Solution()\n    import re\n    input_line = input().strip()\n    match = re.search(r'num = (\\d+)', input_line)\n    num = int(match.group(1)) if match else 0\n    print(f'\"{solution.intToRoman(num)}\"')",
+
+    "javascript": "class Solution {\n    intToRoman(num) {\n        // Write your solution here\n        return \"\";\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const match = inputLine.match(/num = (\\d+)/);\n    const num = match ? parseInt(match[1]) : 0;\n    console.log(`\"${solution.intToRoman(num)}\"`);\n    rl.close();\n});",
+
+    "java": "import java.util.*;\n\nclass Solution {\n    public String intToRoman(int num) {\n        // Write your solution here\n        return \"\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner sc = new Scanner(System.in);\n        String input = sc.nextLine();\n        int num = 0;\n        int idx = input.indexOf(\"num = \");\n        if (idx != -1) {\n            num = Integer.parseInt(input.substring(idx + 6).trim());\n        }\n        System.out.println(\"\\\"\" + solution.intToRoman(num) + \"\\\"\");\n    }\n}"
   }
 }

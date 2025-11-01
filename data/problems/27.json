@@ -22,66 +22,22 @@
     "0 <= val <= 100"
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "nums = [3,2,2,3], val = 3",
-      "expected": "2"
-    },
-    {
-      "id": 2,
-      "input": "nums = [0,1,2,2,3,0,4,2], val = 2",
-      "expected": "5"
-    },
-    {
-      "id": 3,
-      "input": "nums = [1], val = 1",
-      "expected": "0"
-    },
-    {
-      "id": 4,
-      "input": "nums = [1,2,3,4,5], val = 6",
-      "expected": "5"
-    },
-    {
-      "id": 5,
-      "input": "nums = [1,1,1,1], val = 1",
-      "expected": "0"
-    },
-    {
-      "id": 6,
-      "input": "nums = [2,2,2,2], val = 2",
-      "expected": "0"
-    },
-    {
-      "id": 7,
-      "input": "nums = [1,2,3], val = 2",
-      "expected": "2"
-    },
-    {
-      "id": 8,
-      "input": "nums = [0,1,2,2,3,0,4,2], val = 2",
-      "expected": "5"
-    },
-    {
-      "id": 9,
-      "input": "nums = [3,3], val = 3",
-      "expected": "0"
-    },
-    {
-      "id": 10,
-      "input": "nums = [4,5], val = 5",
-      "expected": "1"
-    },
-    {
-      "id": 11,
-      "input": "nums = [1,2,3,4,5], val = 3",
-      "expected": "4"
-    },
-    {
-      "id": 12,
-      "input": "nums = [7,7,7,7,7], val = 7",
-      "expected": "0"
-    }
+    { "id": 1, "input": "nums = [3,2,2,3], val = 3", "expected": "2" },
+    { "id": 2, "input": "nums = [0,1,2,2,3,0,4,2], val = 2", "expected": "5" },
+    { "id": 3, "input": "nums = [1], val = 1", "expected": "0" },
+    { "id": 4, "input": "nums = [1,2,3,4,5], val = 6", "expected": "5" },
+    { "id": 5, "input": "nums = [1,1,1,1], val = 1", "expected": "0" },
+    { "id": 6, "input": "nums = [2,2,2,2], val = 2", "expected": "0" },
+    { "id": 7, "input": "nums = [1,2,3], val = 2", "expected": "2" },
+    { "id": 8, "input": "nums = [0,1,2,2,3,0,4,2], val = 2", "expected": "5" },
+    { "id": 9, "input": "nums = [3,3], val = 3", "expected": "0" },
+    { "id": 10, "input": "nums = [4,5], val = 5", "expected": "1" },
+    { "id": 11, "input": "nums = [1,2,3,4,5], val = 3", "expected": "4" },
+    { "id": 12, "input": "nums = [7,7,7,7,7], val = 7", "expected": "0" }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeElement(vector<int>& nums, int val) {\n        int k = 0;\n        for (int i = 0; i < nums.size(); ++i) {\n            if (nums[i] != val) {\n                nums[k++] = nums[i];\n            }\n        }\n        return k;\n    }\n};\n\nint main() {\n    Solution sol;\n    vector<int> nums = {0,1,2,2,3,0,4,2};\n    int val = 2;\n    cout << sol.removeElement(nums, val);\n    return 0;\n}",
+    "java": "import java.util.*;\n\nclass Solution {\n    public int removeElement(int[] nums, int val) {\n        int k = 0;\n        for (int i = 0; i < nums.length; i++) {\n            if (nums[i] != val) {\n                nums[k++] = nums[i];\n            }\n        }\n        return k;\n    }\n    public static void main(String[] args) {\n        Solution sol = new Solution();\n        int[] nums = {0,1,2,2,3,0,4,2};\n        int val = 2;\n        System.out.println(sol.removeElement(nums, val));\n    }\n}",
+    "python": "class Solution:\n    def removeElement(self, nums, val):\n        k = 0\n        for i in range(len(nums)):\n            if nums[i] != val:\n                nums[k] = nums[i]\n                k += 1\n        return k\n\nif __name__ == '__main__':\n    sol = Solution()\n    print(sol.removeElement([0,1,2,2,3,0,4,2], 2))"
+  }
 }

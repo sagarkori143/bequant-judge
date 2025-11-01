@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo } from "react"
+import { useMemo, useEffect } from "react"
 import CodeMirror from "@uiw/react-codemirror"
 import { oneDark } from "@codemirror/theme-one-dark"
 import { javascript } from "@codemirror/lang-javascript"
@@ -52,28 +52,37 @@ export function CodeEditor({ value, onChange, language, fontSize }: CodeEditorPr
       "&": {
         fontSize: `${fontSize}px`,
         backgroundColor: "#000000",
+        cursor: "text !important",
       },
       ".cm-content": {
         fontSize: `${fontSize}px`,
         fontFamily: "'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace",
         padding: "1rem",
         backgroundColor: "#000000",
-        userSelect: "text",
-        WebkitUserSelect: "text",
+        userSelect: "text !important",
+        WebkitUserSelect: "text !important",
+        MozUserSelect: "text !important",
+        MsUserSelect: "text !important",
+        cursor: "text !important",
       },
       ".cm-editor": {
         height: "100%",
         backgroundColor: "#000000",
+        cursor: "text !important",
       },
       ".cm-scroller": {
         height: "100%",
         overflow: "auto",
         backgroundColor: "#000000",
-        userSelect: "text",
-        WebkitUserSelect: "text",
+        userSelect: "text !important",
+        WebkitUserSelect: "text !important",
+        MozUserSelect: "text !important",
+        MsUserSelect: "text !important",
+        cursor: "text !important",
       },
       ".cm-focused": {
         outline: "none",
+        cursor: "text !important",
       },
       ".cm-gutter": {
         backgroundColor: "#000000",
@@ -81,11 +90,41 @@ export function CodeEditor({ value, onChange, language, fontSize }: CodeEditorPr
       ".cm-line": {
         userSelect: "text !important",
         WebkitUserSelect: "text !important",
-        cursor: "text",
+        MozUserSelect: "text !important",
+        MsUserSelect: "text !important",
+        cursor: "text !important",
       },
       ".cm-lineContent": {
         userSelect: "text !important",
         WebkitUserSelect: "text !important",
+        MozUserSelect: "text !important",
+        MsUserSelect: "text !important",
+        cursor: "text !important",
+      },
+      ".cm-text": {
+        userSelect: "text !important",
+        WebkitUserSelect: "text !important",
+        MozUserSelect: "text !important",
+        MsUserSelect: "text !important",
+      },
+      ".cm-cursor": {
+        borderLeft: "2px solid #fff",
+      },
+      ".cm-selectionBackground": {
+        backgroundColor: "#264f78 !important",
+        opacity: "1 !important",
+      },
+      ".cm-selectionMatch": {
+        backgroundColor: "#264f78 !important",
+      },
+      ".cm-selection": {
+        backgroundColor: "#264f78 !important",
+      },
+      "::selection": {
+        backgroundColor: "#264f78 !important",
+      },
+      "*::selection": {
+        backgroundColor: "#264f78 !important",
       },
     })
 
@@ -101,46 +140,103 @@ export function CodeEditor({ value, onChange, language, fontSize }: CodeEditorPr
     ]
   }, [language, fontSize])
 
+  // Add style tag to override global orange cursor and enable text selection
+  useEffect(() => {
+    const styleId = 'codemirror-cursor-override'
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement('style')
+      style.id = styleId
+      style.textContent = `
+        .cm-editor,
+        .cm-editor *,
+        .cm-content,
+        .cm-content *,
+        .cm-scroller,
+        .cm-scroller *,
+        .cm-line,
+        .cm-line *,
+        .cm-lineContent,
+        .cm-lineContent *,
+        .cm-editor:hover,
+        .cm-editor:hover *,
+        .cm-content:hover,
+        .cm-content:hover *,
+        .cm-scroller:hover,
+        .cm-scroller:hover *,
+        .cm-line:hover,
+        .cm-line:hover *,
+        .cm-lineContent:hover,
+        .cm-lineContent:hover * {
+          cursor: text !important;
+          -webkit-user-select: text !important;
+          -moz-user-select: text !important;
+          -ms-user-select: text !important;
+          user-select: text !important;
+        }
+        .cm-editor *::selection,
+        .cm-content *::selection,
+        .cm-scroller *::selection,
+        .cm-line *::selection,
+        .cm-lineContent *::selection {
+          background-color: #264f78 !important;
+          color: #fff !important;
+        }
+        .cm-selectionBackground {
+          background-color: #264f78 !important;
+        }
+      `
+      document.head.appendChild(style)
+    }
+    return () => {
+      // Cleanup is handled by checking if style exists
+    }
+  }, [])
+
   return (
-    <div 
-      className="w-full h-full bg-black dark:bg-black" 
-      style={{ 
-        height: "100%", 
-        minHeight: 0, 
-        overflow: "auto",
-        userSelect: "text",
-        WebkitUserSelect: "text",
-      }}
-    >
-      <CodeMirror
-        value={value || ""}
-        onChange={onChange}
-        extensions={extensions}
-        theme={oneDark}
-        basicSetup={{
-          lineNumbers: true,
-          foldGutter: true,
-          dropCursor: false,
-          allowMultipleSelections: false,
-          indentOnInput: true,
-          bracketMatching: true,
-          closeBrackets: true,
-          autocompletion: true,
-          highlightSelectionMatches: true,
-          searchKeymap: true,
-          defaultKeymap: true,
-          history: true,
-          drawSelection: true,
-          highlightActiveLine: true,
-        }}
-        editable={true}
-        style={{
-          height: "100%",
-          fontSize: `${fontSize}px`,
+    <>
+      <div 
+        className="w-full h-full bg-black dark:bg-black" 
+        style={{ 
+          height: "100%", 
+          minHeight: 0, 
+          overflow: "auto",
           userSelect: "text",
           WebkitUserSelect: "text",
+          cursor: "text !important",
         }}
-      />
-    </div>
+      >
+        <CodeMirror
+          value={value || ""}
+          onChange={onChange}
+          extensions={extensions}
+          theme={oneDark}
+          basicSetup={{
+            lineNumbers: true,
+            foldGutter: true,
+            dropCursor: false,
+            allowMultipleSelections: false,
+            indentOnInput: true,
+            bracketMatching: true,
+            closeBrackets: true,
+            autocompletion: true,
+            highlightSelectionMatches: true,
+            searchKeymap: true,
+            defaultKeymap: true,
+            history: true,
+            drawSelection: true,
+            highlightActiveLine: true,
+          }}
+          editable={true}
+          style={{
+            height: "100%",
+            fontSize: `${fontSize}px`,
+            userSelect: "text",
+            WebkitUserSelect: "text",
+            MozUserSelect: "text",
+            cursor: "text !important",
+          }}
+        />
+      </div>
+    </>
   )
 }

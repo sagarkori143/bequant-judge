@@ -87,5 +87,7 @@
       "expected": "false"
     }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValid(string s) {\n        stack<char> st;\n        for (char c : s) {\n            if (c == '(' || c == '{' || c == '[') st.push(c);\n            else {\n                if (st.empty()) return false;\n                char top = st.top(); st.pop();\n                if ((c == ')' && top != '(') || (c == '}' && top != '{') || (c == ']' && top != '['))\n                    return false;\n            }\n        }\n        return st.empty();\n    }\n};\n\nint main() {\n    string s;\n    getline(cin, s);\n    // remove leading 's = ' if present\n    if (s.rfind(\"s = \", 0) == 0) s = s.substr(4);\n    // remove quotes if present\n    if (!s.empty() && s.front() == '\"' && s.back() == '\"') s = s.substr(1, s.size() - 2);\n\n    Solution sol;\n    bool ans = sol.isValid(s);\n    cout << (ans ? \"true\" : \"false\");\n    return 0;\n}"
+  }
 }

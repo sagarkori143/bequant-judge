@@ -22,71 +22,26 @@
     "-10^4 <= target <= 10^4"
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "nums = [-1,2,1,-4], target = 1",
-      "expected": "2"
-    },
-    {
-      "id": 2,
-      "input": "nums = [0,0,0], target = 1",
-      "expected": "0"
-    },
-    {
-      "id": 3,
-      "input": "nums = [-1,0,1,2,-1,-4], target = 0",
-      "expected": "0"
-    },
-    {
-      "id": 4,
-      "input": "nums = [1,1,1,0], target = -100",
-      "expected": "2"
-    },
-    {
-      "id": 5,
-      "input": "nums = [1,1,1,0], target = 100",
-      "expected": "3"
-    },
-    {
-      "id": 6,
-      "input": "nums = [-3,-2,-5,3,-4], target = -1",
-      "expected": "-2"
-    },
-    {
-      "id": 7,
-      "input": "nums = [0,1,2], target = 3",
-      "expected": "3"
-    },
-    {
-      "id": 8,
-      "input": "nums = [1,1,1,1], target = 0",
-      "expected": "3"
-    },
-    {
-      "id": 9,
-      "input": "nums = [-1,2,1,-4], target = 2",
-      "expected": "2"
-    },
-    {
-      "id": 10,
-      "input": "nums = [0,2,1,-3], target = 1",
-      "expected": "0"
-    },
-    {
-      "id": 11,
-      "input": "nums = [1,1,1,1], target = 4",
-      "expected": "3"
-    },
-    {
-      "id": 12,
-      "input": "nums = [-1,0,1], target = 10",
-      "expected": "0"
-    }
+    { "id": 1, "input": "nums = [-1,2,1,-4], target = 1", "expected": "2" },
+    { "id": 2, "input": "nums = [0,0,0], target = 1", "expected": "0" },
+    { "id": 3, "input": "nums = [-1,0,1,2,-1,-4], target = 0", "expected": "0" },
+    { "id": 4, "input": "nums = [1,1,1,0], target = -100", "expected": "2" },
+    { "id": 5, "input": "nums = [1,1,1,0], target = 100", "expected": "3" },
+    { "id": 6, "input": "nums = [-3,-2,-5,3,-4], target = -1", "expected": "-2" },
+    { "id": 7, "input": "nums = [0,1,2], target = 3", "expected": "3" },
+    { "id": 8, "input": "nums = [1,1,1,1], target = 0", "expected": "3" },
+    { "id": 9, "input": "nums = [-1,2,1,-4], target = 2", "expected": "2" },
+    { "id": 10, "input": "nums = [0,2,1,-3], target = 1", "expected": "0" },
+    { "id": 11, "input": "nums = [1,1,1,1], target = 4", "expected": "3" },
+    { "id": 12, "input": "nums = [-1,0,1], target = 10", "expected": "0" }
   ],
   "templates": {
-    "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <sstream>\n#include <string>\n#include <climits>\nusing namespace std;\n\nclass Solution {\n        public:\n            int threeSumClosest(vector<int>& nums, int target) {\n                // Write your solution here\n                return {};\n            }\n        }\n    };\n\n    int main() {\n        Solution solution;\n        string inputLine;\n        getline(cin, inputLine);\n\n        vector<int> nums;\n        int target = 0;\n\n        size_t numsStart = inputLine.find(\"nums = [\");\n        if (numsStart != string::npos) {\n                numsStart += 8;\n                size_t numsEnd = inputLine.find(']', numsStart);\n                if (numsEnd != string::npos) {\n                        string arrayContent = inputLine.substr(numsStart, numsEnd - numsStart);\n                        stringstream ss(arrayContent);\n                        int num;\n                        while (ss >> num) {\n                                nums.push_back(num);\n                                if (ss.peek() == ',') ss.ignore();\n                                return 0;\n                            }\n                        }\n                    }\n\n                    size_t targetStart = inputLine.find(\"target = \");\n                    if (targetStart != string::npos) {\n                            targetStart += 9;\n                            size_t targetEnd = inputLine.find(',', targetStart);\n                            if (targetEnd == string::npos) targetEnd = inputLine.length();\n                                stringstream ss(inputLine.substr(targetStart, targetEnd - targetStart));\n                                ss >> target;\n                            }\n\n                            int result = solution.threeSumClosest(nums, target);\n                            cout << result << endl;\n    }",
-    "python": "class Solution:\n    def threeSumClosest(self, nums, target):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            nums_match = re.search(r'nums = \\[(.*?)\\]', input_line)\n            nums = []\n            if nums_match:\n                nums_str = nums_match.group(1)\n                if nums_str:\n                    nums = [int(x.strip()) for x in nums_str.split(',')]\n\n                    target_match = re.search(r'target = (-?\\d+)', input_line)\n                    target = int(target_match.group(1)) if target_match else 0\n\n                    result = solution.threeSumClosest(nums, target)\n                    print(result)",
-    "javascript": "class Solution {\n        threeSumClosest(nums, target) {\n            // Write your solution here\n            return 0;\n\n        }\n\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const numsMatch = inputLine.match(/nums = \\[(.*?)\\]/);\n    let nums = [];\n    if (numsMatch) {\n            const numsStr = numsMatch[1];\n            if (numsStr) {\n                    nums = numsStr.split(',').map(x => parseInt(x.trim()));\n                }\n            }\n\n            const targetMatch = inputLine.match(/target = (-?\\d+)/);\n            const target = targetMatch ? parseInt(targetMatch[1]) : 0;\n\n            const result = solution.threeSumClosest(nums, target);\n            console.log(result);\n\n            rl.close();\n        });",
-    "java": "import java.util.*;\n\nclass Solution {\n        public int threeSumClosest(int[] nums, int target) {\n            // Write your solution here\n            return 0;\n\n        }\n\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n\n        String inputLine = scanner.nextLine();\n\n        int[] nums = {};\n        int numsStart = inputLine.indexOf(\"nums = [\");\n        if (numsStart != -1) {\n                numsStart += 8;\n                int numsEnd = inputLine.indexOf(']', numsStart);\n                if (numsEnd != -1) {\n                        String arrayContent = inputLine.substring(numsStart, numsEnd);\n                        String[] numStrs = arrayContent.split(\",\");\n                        nums = new int[numStrs.length];\n                        for (int i = 0; i < numStrs.length; i++) {\n                                if (!numStrs[i].trim().isEmpty()) {\n                                        nums[i] = Integer.parseInt(numStrs[i].trim());\n                                    }\n                                }\n                            }\n                        }\n\n                        int target = 0;\n                        int targetStart = inputLine.indexOf(\"target = \");\n                        if (targetStart != -1) {\n                                targetStart += 9;\n                                int targetEnd = inputLine.indexOf(',', targetStart);\n                                if (targetEnd == -1) targetEnd = inputLine.length();\n                                target = Integer.parseInt(inputLine.substring(targetStart, targetEnd).trim());\n                            }\n\n                            int result = solution.threeSumClosest(nums, target);\n                            System.out.println(result);\n\n                            scanner.close();\n                        }\n                    }"
+    "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <sstream>\n#include <string>\n#include <climits>\nusing namespace std;\n\nclass Solution {\npublic:\n    int threeSumClosest(vector<int>& nums, int target) {\n        // Write your solution here\n        return 0;\n    }\n};\n\nint main() {\n    Solution solution;\n    string inputLine;\n    getline(cin, inputLine);\n\n    vector<int> nums;\n    int target = 0;\n\n    size_t numsStart = inputLine.find(\"nums = [\");\n    if (numsStart != string::npos) {\n        numsStart += 8;\n        size_t numsEnd = inputLine.find(']', numsStart);\n        if (numsEnd != string::npos) {\n            string arrayContent = inputLine.substr(numsStart, numsEnd - numsStart);\n            stringstream ss(arrayContent);\n            int num;\n            while (ss >> num) {\n                nums.push_back(num);\n                if (ss.peek() == ',') ss.ignore();\n            }\n        }\n    }\n\n    size_t targetStart = inputLine.find(\"target = \");\n    if (targetStart != string::npos) {\n        targetStart += 9;\n        stringstream ss(inputLine.substr(targetStart));\n        ss >> target;\n    }\n\n    int result = solution.threeSumClosest(nums, target);\n    cout << result << endl;\n    return 0;\n}",
+    
+    "python": "class Solution:\n    def threeSumClosest(self, nums, target):\n        # Write your solution here\n        return 0\n\nif __name__ == \"__main__\":\n    import re\n    solution = Solution()\n\n    input_line = input().strip()\n    nums_match = re.search(r'nums = \\[(.*?)\\]', input_line)\n    nums = []\n    if nums_match:\n        nums_str = nums_match.group(1)\n        if nums_str:\n            nums = [int(x.strip()) for x in nums_str.split(',')]\n\n    target_match = re.search(r'target = (-?\\d+)', input_line)\n    target = int(target_match.group(1)) if target_match else 0\n\n    result = solution.threeSumClosest(nums, target)\n    print(result)",
+    
+    "javascript": "class Solution {\n    threeSumClosest(nums, target) {\n        // Write your solution here\n        return 0;\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const numsMatch = inputLine.match(/nums = \\[(.*?)\\]/);\n    let nums = [];\n    if (numsMatch) {\n        const numsStr = numsMatch[1];\n        if (numsStr) nums = numsStr.split(',').map(x => parseInt(x.trim()));\n    }\n\n    const targetMatch = inputLine.match(/target = (-?\\d+)/);\n    const target = targetMatch ? parseInt(targetMatch[1]) : 0;\n\n    const result = solution.threeSumClosest(nums, target);\n    console.log(result);\n    rl.close();\n});",
+    
+    "java": "import java.util.*;\n\nclass Solution {\n    public int threeSumClosest(int[] nums, int target) {\n        // Write your solution here\n        return 0;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n        String inputLine = scanner.nextLine();\n\n        int[] nums = {};\n        int numsStart = inputLine.indexOf(\"nums = [\");\n        if (numsStart != -1) {\n            numsStart += 8;\n            int numsEnd = inputLine.indexOf(']', numsStart);\n            if (numsEnd != -1) {\n                String arrayContent = inputLine.substring(numsStart, numsEnd);\n                String[] numStrs = arrayContent.split(\",\");\n                nums = new int[numStrs.length];\n                for (int i = 0; i < numStrs.length; i++) {\n                    if (!numStrs[i].trim().isEmpty()) nums[i] = Integer.parseInt(numStrs[i].trim());\n                }\n            }\n        }\n\n        int target = 0;\n        int targetStart = inputLine.indexOf(\"target = \");\n        if (targetStart != -1) {\n            targetStart += 9;\n            target = Integer.parseInt(inputLine.substring(targetStart).trim());\n        }\n\n        int result = solution.threeSumClosest(nums, target);\n        System.out.println(result);\n        scanner.close();\n    }\n}"
   }
 }

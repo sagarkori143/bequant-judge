@@ -21,66 +21,22 @@
     "divisor != 0"
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "dividend = 10, divisor = 3",
-      "expected": "3"
-    },
-    {
-      "id": 2,
-      "input": "dividend = 7, divisor = -3",
-      "expected": "-2"
-    },
-    {
-      "id": 3,
-      "input": "dividend = 0, divisor = 1",
-      "expected": "0"
-    },
-    {
-      "id": 4,
-      "input": "dividend = 1, divisor = 1",
-      "expected": "1"
-    },
-    {
-      "id": 5,
-      "input": "dividend = -1, divisor = 1",
-      "expected": "-1"
-    },
-    {
-      "id": 6,
-      "input": "dividend = -2147483648, divisor = -1",
-      "expected": "2147483647"
-    },
-    {
-      "id": 7,
-      "input": "dividend = 15, divisor = 3",
-      "expected": "5"
-    },
-    {
-      "id": 8,
-      "input": "dividend = -15, divisor = 3",
-      "expected": "-5"
-    },
-    {
-      "id": 9,
-      "input": "dividend = 15, divisor = -3",
-      "expected": "-5"
-    },
-    {
-      "id": 10,
-      "input": "dividend = 100, divisor = 3",
-      "expected": "33"
-    },
-    {
-      "id": 11,
-      "input": "dividend = -100, divisor = 3",
-      "expected": "-33"
-    },
-    {
-      "id": 12,
-      "input": "dividend = 2147483647, divisor = 1",
-      "expected": "2147483647"
-    }
+    { "id": 1, "input": "dividend = 10, divisor = 3", "expected": "3" },
+    { "id": 2, "input": "dividend = 7, divisor = -3", "expected": "-2" },
+    { "id": 3, "input": "dividend = 0, divisor = 1", "expected": "0" },
+    { "id": 4, "input": "dividend = 1, divisor = 1", "expected": "1" },
+    { "id": 5, "input": "dividend = -1, divisor = 1", "expected": "-1" },
+    { "id": 6, "input": "dividend = -2147483648, divisor = -1", "expected": "2147483647" },
+    { "id": 7, "input": "dividend = 15, divisor = 3", "expected": "5" },
+    { "id": 8, "input": "dividend = -15, divisor = 3", "expected": "-5" },
+    { "id": 9, "input": "dividend = 15, divisor = -3", "expected": "-5" },
+    { "id": 10, "input": "dividend = 100, divisor = 3", "expected": "33" },
+    { "id": 11, "input": "dividend = -100, divisor = 3", "expected": "-33" },
+    { "id": 12, "input": "dividend = 2147483647, divisor = 1", "expected": "2147483647" }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int divide(int dividend, int divisor) {\n        if (dividend == INT_MIN && divisor == -1) return INT_MAX;\n        long long a = labs((long long)dividend);\n        long long b = labs((long long)divisor);\n        long long res = 0;\n        while (a >= b) {\n            long long temp = b, multiple = 1;\n            while (a >= (temp << 1)) {\n                temp <<= 1;\n                multiple <<= 1;\n            }\n            a -= temp;\n            res += multiple;\n        }\n        if ((dividend < 0) ^ (divisor < 0)) res = -res;\n        return (int)res;\n    }\n};\n\nint main() {\n    Solution sol;\n    cout << sol.divide(10, 3);\n    return 0;\n}",
+    "java": "class Solution {\n    public int divide(int dividend, int divisor) {\n        if (dividend == Integer.MIN_VALUE && divisor == -1) return Integer.MAX_VALUE;\n        long a = Math.abs((long)dividend);\n        long b = Math.abs((long)divisor);\n        long res = 0;\n        while (a >= b) {\n            long temp = b, multiple = 1;\n            while (a >= (temp << 1)) {\n                temp <<= 1;\n                multiple <<= 1;\n            }\n            a -= temp;\n            res += multiple;\n        }\n        if ((dividend < 0) ^ (divisor < 0)) res = -res;\n        return (int)res;\n    }\n    public static void main(String[] args) {\n        Solution sol = new Solution();\n        System.out.println(sol.divide(10, 3));\n    }\n}",
+    "python": "class Solution:\n    def divide(self, dividend: int, divisor: int) -> int:\n        if dividend == -2**31 and divisor == -1:\n            return 2**31 - 1\n        a, b = abs(dividend), abs(divisor)\n        res = 0\n        while a >= b:\n            temp, multiple = b, 1\n            while a >= (temp << 1):\n                temp <<= 1\n                multiple <<= 1\n            a -= temp\n            res += multiple\n        if (dividend < 0) ^ (divisor < 0):\n            res = -res\n        return res\n\nif __name__ == '__main__':\n    sol = Solution()\n    print(sol.divide(10, 3))"
+  }
 }

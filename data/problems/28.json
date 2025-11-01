@@ -21,66 +21,22 @@
     "haystack and needle consist of only lowercase English characters."
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "haystack = \"sadbutsad\", needle = \"sad\"",
-      "expected": "0"
-    },
-    {
-      "id": 2,
-      "input": "haystack = \"leetcode\", needle = \"leeto\"",
-      "expected": "-1"
-    },
-    {
-      "id": 3,
-      "input": "haystack = \"hello\", needle = \"ll\"",
-      "expected": "2"
-    },
-    {
-      "id": 4,
-      "input": "haystack = \"a\", needle = \"a\"",
-      "expected": "0"
-    },
-    {
-      "id": 5,
-      "input": "haystack = \"abc\", needle = \"c\"",
-      "expected": "2"
-    },
-    {
-      "id": 6,
-      "input": "haystack = \"mississippi\", needle = \"issip\"",
-      "expected": "4"
-    },
-    {
-      "id": 7,
-      "input": "haystack = \"aaaaa\", needle = \"bba\"",
-      "expected": "-1"
-    },
-    {
-      "id": 8,
-      "input": "haystack = \"hello\", needle = \"hello\"",
-      "expected": "0"
-    },
-    {
-      "id": 9,
-      "input": "haystack = \"test\", needle = \"est\"",
-      "expected": "1"
-    },
-    {
-      "id": 10,
-      "input": "haystack = \"ababc\", needle = \"abc\"",
-      "expected": "2"
-    },
-    {
-      "id": 11,
-      "input": "haystack = \"aaa\", needle = \"aaaa\"",
-      "expected": "-1"
-    },
-    {
-      "id": 12,
-      "input": "haystack = \"abcabc\", needle = \"abc\"",
-      "expected": "0"
-    }
+    { "id": 1, "input": "haystack = \"sadbutsad\", needle = \"sad\"", "expected": "0" },
+    { "id": 2, "input": "haystack = \"leetcode\", needle = \"leeto\"", "expected": "-1" },
+    { "id": 3, "input": "haystack = \"hello\", needle = \"ll\"", "expected": "2" },
+    { "id": 4, "input": "haystack = \"a\", needle = \"a\"", "expected": "0" },
+    { "id": 5, "input": "haystack = \"abc\", needle = \"c\"", "expected": "2" },
+    { "id": 6, "input": "haystack = \"mississippi\", needle = \"issip\"", "expected": "4" },
+    { "id": 7, "input": "haystack = \"aaaaa\", needle = \"bba\"", "expected": "-1" },
+    { "id": 8, "input": "haystack = \"hello\", needle = \"hello\"", "expected": "0" },
+    { "id": 9, "input": "haystack = \"test\", needle = \"est\"", "expected": "1" },
+    { "id": 10, "input": "haystack = \"ababc\", needle = \"abc\"", "expected": "2" },
+    { "id": 11, "input": "haystack = \"aaa\", needle = \"aaaa\"", "expected": "-1" },
+    { "id": 12, "input": "haystack = \"abcabc\", needle = \"abc\"", "expected": "0" }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int strStr(string haystack, string needle) {\n        int n = haystack.size(), m = needle.size();\n        for (int i = 0; i + m <= n; i++) {\n            if (haystack.substr(i, m) == needle)\n                return i;\n        }\n        return -1;\n    }\n};\n\nint main() {\n    Solution sol;\n    string haystack = \"sadbutsad\", needle = \"sad\";\n    cout << sol.strStr(haystack, needle);\n    return 0;\n}",
+    "java": "class Solution {\n    public int strStr(String haystack, String needle) {\n        int n = haystack.length(), m = needle.length();\n        for (int i = 0; i + m <= n; i++) {\n            if (haystack.substring(i, i + m).equals(needle))\n                return i;\n        }\n        return -1;\n    }\n    public static void main(String[] args) {\n        Solution sol = new Solution();\n        System.out.println(sol.strStr(\"sadbutsad\", \"sad\"));\n    }\n}",
+    "python": "class Solution:\n    def strStr(self, haystack: str, needle: str) -> int:\n        for i in range(len(haystack) - len(needle) + 1):\n            if haystack[i:i+len(needle)] == needle:\n                return i\n        return -1\n\nif __name__ == '__main__':\n    sol = Solution()\n    print(sol.strStr(\"sadbutsad\", \"sad\"))"
+  }
 }

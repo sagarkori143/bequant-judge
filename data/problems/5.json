@@ -21,71 +21,23 @@
     "s consist of only digits and English letters."
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "s = \"babad\"",
-      "expected": "\"bab\""
-    },
-    {
-      "id": 2,
-      "input": "s = \"cbbd\"",
-      "expected": "\"bb\""
-    },
-    {
-      "id": 3,
-      "input": "s = \"a\"",
-      "expected": "\"a\""
-    },
-    {
-      "id": 4,
-      "input": "s = \"ac\"",
-      "expected": "\"a\""
-    },
-    {
-      "id": 5,
-      "input": "s = \"racecar\"",
-      "expected": "\"racecar\""
-    },
-    {
-      "id": 6,
-      "input": "s = \"noon\"",
-      "expected": "\"noon\""
-    },
-    {
-      "id": 7,
-      "input": "s = \"abcba\"",
-      "expected": "\"abcba\""
-    },
-    {
-      "id": 8,
-      "input": "s = \"abcdcba\"",
-      "expected": "\"abcdcba\""
-    },
-    {
-      "id": 9,
-      "input": "s = \"aab\"",
-      "expected": "\"aa\""
-    },
-    {
-      "id": 10,
-      "input": "s = \"abccba\"",
-      "expected": "\"abccba\""
-    },
-    {
-      "id": 11,
-      "input": "s = \"abcdef\"",
-      "expected": "\"a\""
-    },
-    {
-      "id": 12,
-      "input": "s = \"aaabaaaa\"",
-      "expected": "\"aaabaaa\""
-    }
+    { "id": 1, "input": "s = \"babad\"", "expected": "\"bab\"" },
+    { "id": 2, "input": "s = \"cbbd\"", "expected": "\"bb\"" },
+    { "id": 3, "input": "s = \"a\"", "expected": "\"a\"" },
+    { "id": 4, "input": "s = \"ac\"", "expected": "\"a\"" },
+    { "id": 5, "input": "s = \"racecar\"", "expected": "\"racecar\"" },
+    { "id": 6, "input": "s = \"noon\"", "expected": "\"noon\"" },
+    { "id": 7, "input": "s = \"abcba\"", "expected": "\"abcba\"" },
+    { "id": 8, "input": "s = \"abcdcba\"", "expected": "\"abcdcba\"" },
+    { "id": 9, "input": "s = \"aab\"", "expected": "\"aa\"" },
+    { "id": 10, "input": "s = \"abccba\"", "expected": "\"abccba\"" },
+    { "id": 11, "input": "s = \"abcdef\"", "expected": "\"a\"" },
+    { "id": 12, "input": "s = \"aaabaaaa\"", "expected": "\"aaabaaa\"" }
   ],
   "templates": {
-    "cpp": "#include <iostream>\n#include <string>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            string longestPalindrome(string& s) {\n                // Write your solution here\n                return {};\n            }\n        }\n\n        private:\n            int expandAroundCenter(string& s, int left, int right) {\n                while (left >= 0 && right < s.length() && s[left] == s[right]) {\n                        left--;\n                        right++;\n                    }\n                }\n            };\n\n            int main() {\n                Solution solution;\n                string inputLine;\n                getline(cin, inputLine);\n\n                string s;\n                size_t sStart = inputLine.find(\"s = \\\"\");\n                if (sStart != string::npos) {\n                        sStart += 5;\n                        size_t sEnd = inputLine.find('\\\"', sStart);\n                        if (sEnd != string::npos) s = inputLine.substr(sStart, sEnd - sStart);\n                            return {};\n                        }\n\n                        string result = solution.longestPalindrome(s);\n                        cout << \"\\\"\" << result << \"\\\"\" << endl;\n    }",
-    "python": "class Solution:\n    def longestPalindrome(self, s):\n        # Write your solution here\n        passdef expand_around_center(left, right):\n            while left >= 0 and right < len(s) and s[left] == s[right]:\n                left -= 1\n                right += 1\n                return right - left - 1\n\n                for i in range(len(s)):\n                    len1 = expand_around_center(i, i)\n                    len2 = expand_around_center(i, i + 1)\n                    length = max(len1, len2)\n\n                    if length > max_len:\n                        max_len = length\n                        start = i - (length - 1) // 2\n\n                        return s[start:start + max_len]\n\n                        if __name__ == \"__main__\":\n                            solution = Solution()\n                            import re\n\n                            input_line = input().strip()\n                            s_match = re.search(r's = \"(.*?)\"', input_line)\n                            s = s_match.group(1) if s_match else \"\"\n\n                            result = solution.longestPalindrome(s)\n                            print(f'\"{result}\"')",
-    "javascript": "class Solution {\n        longestPalindrome(s) {\n            // Write your solution here\n            return [];\n\n        };\n\n        for (let i = 0; i < s.length; i++) {\n                const len1 = expandAroundCenter(i, i);\n                const len2 = expandAroundCenter(i, i + 1);\n                const len = Math.max(len1, len2);\n\n                if (len > maxLen) {\n                        maxLen = len;\n                        start = i - Math.floor((len - 1) / 2);\n                    }\n                }\n\n            }\n        }\n\n        const readline = require('readline');\n        const rl = readline.createInterface({\n            input: process.stdin,\n            output: process.stdout\n        });\n\n        rl.on('line', (inputLine) => {\n            const solution = new Solution();\n            const sMatch = inputLine.match(/s = \"(.*?)\"/);\n            const s = sMatch ? sMatch[1] : \"\";\n\n            const result = solution.longestPalindrome(s);\n            console.log(`\"${result}\"`);\n\n            rl.close();\n        });",
-    "java": "import java.util.*;\n\nclass Solution {\n        public String longestPalindrome(String s) {\n            // Write your solution here\n            return \"\";\n\n        }\n\n    }\n\n    private int expandAroundCenter(String s, int left, int right) {\n        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {\n                left--;\n                right++;\n            }\n        }\n    }\n\n    public class Main {\n        public static void main(String[] args) {\n            Solution solution = new Solution();\n            Scanner scanner = new Scanner(System.in);\n\n            String inputLine = scanner.nextLine();\n\n            String s = \"\";\n            int sStart = inputLine.indexOf(\"s = \\\"\");\n            if (sStart != -1) {\n                    sStart += 5;\n                    int sEnd = inputLine.indexOf('\\\"', sStart);\n                    if (sEnd != -1) s = inputLine.substring(sStart, sEnd);\n                }\n\n                String result = solution.longestPalindrome(s);\n                System.out.println(\"\\\"\" + result + \"\\\"\");\n\n                scanner.close();\n            }\n        }"
+    "cpp": "#include <iostream>\\n#include <string>\\n#include <algorithm>\\nusing namespace std;\\n\\nclass Solution {\\npublic:\\n    string longestPalindrome(string s) {\\n        // Write your solution here\\n        return \\\"\\\";\\n    }\\n};\\n\\nint main() {\\n    Solution solution;\\n    string inputLine;\\n    getline(cin, inputLine);\\n\\n    string s;\\n    size_t sStart = inputLine.find(\\\"s = \\\\\\\"\\\");\\n    if (sStart != string::npos) {\\n        sStart += 5;\\n        size_t sEnd = inputLine.find('\\\\\\\"', sStart);\\n        if (sEnd != string::npos) {\\n            s = inputLine.substr(sStart, sEnd - sStart);\\n        }\\n    }\\n\\n    string result = solution.longestPalindrome(s);\\n    cout << \\\"\\\\\\\"\\\" << result << \\\"\\\\\\\"\\\" << endl;\\n    return 0;\\n}",
+    "python": "class Solution:\\n    def longestPalindrome(self, s):\\n        # Write your solution here\\n        return \\\"\\\"\\n\\nif __name__ == \\\"__main__\\\":\\n    import re\\n    input_line = input().strip()\\n    s_match = re.search(r's = \\\"(.*?)\\\"', input_line)\\n    s = s_match.group(1) if s_match else \\\"\\\"\\n    result = Solution().longestPalindrome(s)\\n    print(f'\\\"{result}\\\"')",
+    "javascript": "class Solution {\\n    longestPalindrome(s) {\\n        // Write your solution here\\n        return \\\"\\\";\\n    }\\n}\\n\\nconst readline = require('readline');\\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\\n\\nrl.on('line', (inputLine) => {\\n    const sMatch = inputLine.match(/s = \\\"(.*?)\\\"/);\\n    const s = sMatch ? sMatch[1] : \\\"\\\";\\n    const solution = new Solution();\\n    const result = solution.longestPalindrome(s);\\n    console.log(`\\\"${result}\\\"`);\\n    rl.close();\\n});",
+    "java": "import java.util.*;\\n\\nclass Solution {\\n    public String longestPalindrome(String s) {\\n        // Write your solution here\\n        return \\\"\\\";\\n    }\\n}\\n\\npublic class Main {\\n    public static void main(String[] args) {\\n        Scanner scanner = new Scanner(System.in);\\n        String inputLine = scanner.nextLine();\\n        String s = \\\"\\\";\\n        int sStart = inputLine.indexOf(\\\"s = \\\\\\\"\\\");\\n        if (sStart != -1) {\\n            sStart += 5;\\n            int sEnd = inputLine.indexOf('\\\\\\\"', sStart);\\n            if (sEnd != -1) s = inputLine.substring(sStart, sEnd);\\n        }\\n        Solution sol = new Solution();\\n        String result = sol.longestPalindrome(s);\\n        System.out.println(\\\"\\\\\\\"\\\" + result + \\\"\\\\\\\"\\\");\\n        scanner.close();\\n    }\\n}"
   }
 }

@@ -3,94 +3,34 @@
   "title": "String to Integer (atoi)",
   "difficulty": "Medium",
   "category": "String",
-  "description": "Implement the myAtoi(string s) function, which converts a string to a 32-bit signed integer (similar to C/C++'s atoi function). The algorithm for myAtoi(string s) is as follows:\n\n1. Read in and ignore any leading whitespace.\n2. Check if the next character (if not already at the end of the string) is '-' or '+'. Read this character in if it is either. This determines if the final result is negative or positive respectively.\n3. Read in next the characters until the next non-digit character or the end of the input is reached. The rest of the string is ignored.\n4. Convert these digits into an integer (i.e. \"123\" -> 123, \"0032\" -> 32). If no digits were read, then the integer is 0. Change the sign as necessary (from step 2).\n5. If the integer is out of the 32-bit signed integer range [-2^31, 2^31 - 1], then clamp the integer so that it remains in the range. Specifically, integers less than -2^31 should be clamped to -2^31, and integers greater than 2^31 - 1 should be clamped to 2^31 - 1.\n6. Return the integer as the final result.",
+  "description": "Implement the myAtoi(string s) function, which converts a string to a 32-bit signed integer (similar to C/C++'s atoi function). The algorithm for myAtoi(string s) is as follows:\n\n1. Read in and ignore any leading whitespace.\n2. Check if the next character (if not already at the end of the string) is '-' or '+'. Read this character in if it is either. This determines if the final result is negative or positive respectively.\n3. Read in next the characters until the next non-digit character or the end of the input is reached. The rest of the string is ignored.\n4. Convert these digits into an integer. If no digits were read, then the integer is 0. Change the sign as necessary.\n5. Clamp the result within the 32-bit signed integer range [-2^31, 2^31 - 1].\n6. Return the integer as the final result.",
   "examples": [
-    {
-      "input": "s = \"42\"",
-      "output": "42",
-      "explanation": "The underlined characters are what is read in, the caret is the current reader position."
-    },
-    {
-      "input": "s = \"   -42\"",
-      "output": "-42",
-      "explanation": ""
-    },
-    {
-      "input": "s = \"4193 with words\"",
-      "output": "4193",
-      "explanation": ""
-    }
+    { "input": "s = \"42\"", "output": "42" },
+    { "input": "s = \"   -42\"", "output": "-42" },
+    { "input": "s = \"4193 with words\"", "output": "4193" }
   ],
   "constraints": [
     "0 <= s.length <= 200",
     "s consists of English letters (lower-case and upper-case), digits (0-9), ' ', '+', '-', and '.'."
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "s = \"42\"",
-      "expected": "42"
-    },
-    {
-      "id": 2,
-      "input": "s = \"   -42\"",
-      "expected": "-42"
-    },
-    {
-      "id": 3,
-      "input": "s = \"4193 with words\"",
-      "expected": "4193"
-    },
-    {
-      "id": 4,
-      "input": "s = \"words and 987\"",
-      "expected": "0"
-    },
-    {
-      "id": 5,
-      "input": "s = \"-91283472332\"",
-      "expected": "-2147483648"
-    },
-    {
-      "id": 6,
-      "input": "s = \"  0000000000012345678\"",
-      "expected": "12345678"
-    },
-    {
-      "id": 7,
-      "input": "s = \"   +0 123\"",
-      "expected": "0"
-    },
-    {
-      "id": 8,
-      "input": "s = \"-2147483648\"",
-      "expected": "-2147483648"
-    },
-    {
-      "id": 9,
-      "input": "s = \"2147483647\"",
-      "expected": "2147483647"
-    },
-    {
-      "id": 10,
-      "input": "s = \"2147483648\"",
-      "expected": "2147483647"
-    },
-    {
-      "id": 11,
-      "input": "s = \"-2147483649\"",
-      "expected": "-2147483648"
-    },
-    {
-      "id": 12,
-      "input": "s = \"+-12\"",
-      "expected": "0"
-    }
+    { "id": 1, "input": "s = \"42\"", "expected": "42" },
+    { "id": 2, "input": "s = \"   -42\"", "expected": "-42" },
+    { "id": 3, "input": "s = \"4193 with words\"", "expected": "4193" },
+    { "id": 4, "input": "s = \"words and 987\"", "expected": "0" },
+    { "id": 5, "input": "s = \"-91283472332\"", "expected": "-2147483648" },
+    { "id": 6, "input": "s = \"  0000000000012345678\"", "expected": "12345678" },
+    { "id": 7, "input": "s = \"   +0 123\"", "expected": "0" },
+    { "id": 8, "input": "s = \"-2147483648\"", "expected": "-2147483648" },
+    { "id": 9, "input": "s = \"2147483647\"", "expected": "2147483647" },
+    { "id": 10, "input": "s = \"2147483648\"", "expected": "2147483647" },
+    { "id": 11, "input": "s = \"-2147483649\"", "expected": "-2147483648" },
+    { "id": 12, "input": "s = \"+-12\"", "expected": "0" }
   ],
   "templates": {
-    "cpp": "#include <iostream>\n#include <string>\n#include <sstream>\n#include <climits>\nusing namespace std;\n\nclass Solution {\n        public:\n            int myAtoi(string& s) {\n                // Write your solution here\n                return {};\n            }\n\n            long long result = 0;\n            while (i < s.length() && isdigit(s[i])) {\n                    result = result * 10 + (s[i] - '0');\n                    i++;\n                }\n            }\n        };\n\n        int main() {\n            Solution solution;\n            string inputLine;\n            getline(cin, inputLine);\n\n            string s;\n            size_t sStart = inputLine.find(\"s = \\\"\");\n            if (sStart != string::npos) {\n                    sStart += 5;\n                    size_t sEnd = inputLine.find('\\\"', sStart);\n                    if (sEnd != string::npos) s = inputLine.substr(sStart, sEnd - sStart);\n                        return 0;\n                    }\n\n                    int result = solution.myAtoi(s);\n                    cout << result << endl;\n    }",
-    "python": "class Solution:\n    def myAtoi(self, s):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            s_match = re.search(r's = \"(.*?)\"', input_line)\n            s = s_match.group(1) if s_match else \"\"\n\n            result = solution.myAtoi(s)\n            print(result)",
-    "javascript": "class Solution {\n        myAtoi(s) {\n            // Write your solution here\n            return 0;\n\n        }\n\n        let result = 0;\n        while (i < s.length && /\\d/.test(s[i])) {\n                result = result * 10 + parseInt(s[i]);\n                i++;\n            }\n\n        }\n    }\n\n    const readline = require('readline');\n    const rl = readline.createInterface({\n        input: process.stdin,\n        output: process.stdout\n    });\n\n    rl.on('line', (inputLine) => {\n        const solution = new Solution();\n        const sMatch = inputLine.match(/s = \"(.*?)\"/);\n        const s = sMatch ? sMatch[1] : \"\";\n\n        const result = solution.myAtoi(s);\n        console.log(result);\n\n        rl.close();\n    });",
-    "java": "import java.util.*;\n\nclass Solution {\n        public int myAtoi(String s) {\n            // Write your solution here\n            return 0;\n\n        }\n\n        long result = 0;\n        while (i < s.length() && Character.isDigit(s.charAt(i))) {\n                result = result * 10 + (s.charAt(i) - '0');\n                i++;\n            }\n\n        }\n    }\n\n    public class Main {\n        public static void main(String[] args) {\n            Solution solution = new Solution();\n            Scanner scanner = new Scanner(System.in);\n\n            String inputLine = scanner.nextLine();\n\n            String s = \"\";\n            int sStart = inputLine.indexOf(\"s = \\\"\");\n            if (sStart != -1) {\n                    sStart += 5;\n                    int sEnd = inputLine.indexOf('\\\"', sStart);\n                    if (sEnd != -1) s = inputLine.substring(sStart, sEnd);\n                }\n\n                int result = solution.myAtoi(s);\n                System.out.println(result);\n\n                scanner.close();\n            }\n        }"
+    "cpp": "#include <iostream>\n#include <string>\n#include <sstream>\n#include <climits>\nusing namespace std;\n\nclass Solution {\npublic:\n    int myAtoi(string s) {\n        // Write your solution here\n        return 0;\n    }\n};\n\nint main() {\n    Solution solution;\n    string inputLine;\n    getline(cin, inputLine);\n\n    string s;\n    size_t pos = inputLine.find(\"s = \\\"\");\n    if (pos != string::npos) {\n        pos += 5;\n        size_t end = inputLine.find('\"', pos);\n        if (end != string::npos) s = inputLine.substr(pos, end - pos);\n    }\n\n    cout << solution.myAtoi(s) << endl;\n    return 0;\n}",
+    "python": "class Solution:\n    def myAtoi(self, s: str) -> int:\n        # Write your solution here\n        return 0\n\nif __name__ == \"__main__\":\n    import re\n    solution = Solution()\n    input_line = input().strip()\n    match = re.search(r's = \"(.*?)\"', input_line)\n    s = match.group(1) if match else \"\"\n    print(solution.myAtoi(s))",
+    "javascript": "class Solution {\n    myAtoi(s) {\n        // Write your solution here\n        return 0;\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\n\nrl.on('line', (line) => {\n    const match = line.match(/s = \"(.*?)\"/);\n    const s = match ? match[1] : \"\";\n    const sol = new Solution();\n    console.log(sol.myAtoi(s));\n    rl.close();\n});",
+    "java": "import java.util.*;\n\nclass Solution {\n    public int myAtoi(String s) {\n        // Write your solution here\n        return 0;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String line = sc.nextLine();\n        int start = line.indexOf(\"s = \\\"\");\n        String s = \"\";\n        if (start != -1) {\n            start += 5;\n            int end = line.indexOf('\"', start);\n            if (end != -1) s = line.substring(start, end);\n        }\n        Solution sol = new Solution();\n        System.out.println(sol.myAtoi(s));\n    }\n}"
   }
 }

@@ -81,5 +81,9 @@
       "expected": "429"
     }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void backtrack(int open, int close, int n, string curr, vector<string>& res) {\n        if (curr.size() == 2 * n) {\n            res.push_back(curr);\n            return;\n        }\n        if (open < n) backtrack(open + 1, close, n, curr + '(', res);\n        if (close < open) backtrack(open, close + 1, n, curr + ')', res);\n    }\n\n    vector<string> generateParenthesis(int n) {\n        vector<string> res;\n        backtrack(0, 0, n, \"\", res);\n        return res;\n    }\n};\n\nint main() {\n    Solution sol;\n    int n = 3;\n    vector<string> ans = sol.generateParenthesis(n);\n    for (auto &s : ans) cout << s << \" \";\n    cout << endl;\n    return 0;\n}",
+    "java": "import java.util.*;\n\nclass Solution {\n    public List<String> generateParenthesis(int n) {\n        List<String> res = new ArrayList<>();\n        backtrack(res, \"\", 0, 0, n);\n        return res;\n    }\n\n    private void backtrack(List<String> res, String curr, int open, int close, int n) {\n        if (curr.length() == 2 * n) {\n            res.add(curr);\n            return;\n        }\n        if (open < n) backtrack(res, curr + '(', open + 1, close, n);\n        if (close < open) backtrack(res, curr + ')', open, close + 1, n);\n    }\n\n    public static void main(String[] args) {\n        Solution sol = new Solution();\n        List<String> res = sol.generateParenthesis(3);\n        System.out.println(res);\n    }\n}",
+    "python": "class Solution:\n    def generateParenthesis(self, n: int):\n        res = []\n\n        def backtrack(curr, openN, closeN):\n            if len(curr) == 2 * n:\n                res.append(curr)\n                return\n            if openN < n:\n                backtrack(curr + '(', openN + 1, closeN)\n            if closeN < openN:\n                backtrack(curr + ')', openN, closeN + 1)\n\n        backtrack('', 0, 0)\n        return res\n\nif __name__ == '__main__':\n    sol = Solution()\n    print(sol.generateParenthesis(3))"
+  }
 }

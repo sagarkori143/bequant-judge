@@ -83,5 +83,7 @@
       "expected": "[3,2,1,6,5,4,9,8,7]"
     }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct ListNode {\n    int val;\n    ListNode *next;\n    ListNode() : val(0), next(nullptr) {}\n    ListNode(int x) : val(x), next(nullptr) {}\n    ListNode(int x, ListNode *next) : val(x), next(next) {}\n};\n\nclass Solution {\npublic:\n    ListNode* reverseKGroup(ListNode* head, int k) {\n        ListNode* node = head;\n        for (int i = 0; i < k; ++i) {\n            if (!node) return head;\n            node = node->next;\n        }\n        ListNode* prev = reverseKGroup(node, k);\n        while (k--) {\n            ListNode* tmp = head->next;\n            head->next = prev;\n            prev = head;\n            head = tmp;\n        }\n        return prev;\n    }\n};\n\nint main() {\n    Solution sol;\n    // You can add custom test calls here\n    return 0;\n}"
+  }
 }

@@ -26,66 +26,26 @@
     "digits[i] is a digit in the range ['2', '9']."
   ],
   "testCases": [
-    {
-      "id": 1,
-      "input": "digits = \"23\"",
-      "expected": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]"
-    },
-    {
-      "id": 2,
-      "input": "digits = \"\"",
-      "expected": "[]"
-    },
-    {
-      "id": 3,
-      "input": "digits = \"2\"",
-      "expected": "[\"a\",\"b\",\"c\"]"
-    },
-    {
-      "id": 4,
-      "input": "digits = \"234\"",
-      "expected": "[\"adg\",\"adh\",\"adi\",\"aeg\",\"aeh\",\"aei\",\"afg\",\"afh\",\"afi\",\"bdg\",\"bdh\",\"bdi\",\"beg\",\"beh\",\"bei\",\"bfg\",\"bfh\",\"bfi\",\"cdg\",\"cdh\",\"cdi\",\"ceg\",\"ceh\",\"cei\",\"cfg\",\"cfh\",\"cfi\"]"
-    },
-    {
-      "id": 5,
-      "input": "digits = \"9\"",
-      "expected": "[\"w\",\"x\",\"y\",\"z\"]"
-    },
-    {
-      "id": 6,
-      "input": "digits = \"79\"",
-      "expected": "[\"pw\",\"px\",\"py\",\"pz\",\"qw\",\"qx\",\"qy\",\"qz\",\"rw\",\"rx\",\"ry\",\"rz\",\"sw\",\"sx\",\"sy\",\"sz\"]"
-    },
-    {
-      "id": 7,
-      "input": "digits = \"22\"",
-      "expected": "[\"aa\",\"ab\",\"ac\",\"ba\",\"bb\",\"bc\",\"ca\",\"cb\",\"cc\"]"
-    },
-    {
-      "id": 8,
-      "input": "digits = \"567\"",
-      "expected": "[\"jmp\",\"jmq\",\"jmr\",\"jms\",\"jnp\",\"jnq\",\"jnr\",\"jns\",\"jop\",\"joq\",\"jor\",\"jos\",\"kmp\",\"kmq\",\"kmr\",\"kms\",\"knp\",\"knq\",\"knr\",\"kns\",\"kop\",\"koq\",\"kor\",\"kos\",\"lmp\",\"lmq\",\"lmr\",\"lms\",\"lnp\",\"lnq\",\"lnr\",\"lns\",\"lop\",\"loq\",\"lor\",\"los\"]"
-    },
-    {
-      "id": 9,
-      "input": "digits = \"37\"",
-      "expected": "[\"dp\",\"dq\",\"dr\",\"ds\",\"ep\",\"eq\",\"er\",\"es\",\"fp\",\"fq\",\"fr\",\"fs\"]"
-    },
-    {
-      "id": 10,
-      "input": "digits = \"48\"",
-      "expected": "[\"gt\",\"gu\",\"gv\",\"ht\",\"hu\",\"hv\",\"it\",\"iu\",\"iv\"]"
-    },
-    {
-      "id": 11,
-      "input": "digits = \"26\"",
-      "expected": "[\"am\",\"an\",\"ao\",\"bm\",\"bn\",\"bo\",\"cm\",\"cn\",\"co\"]"
-    },
-    {
-      "id": 12,
-      "input": "digits = \"25\"",
-      "expected": "[\"aj\",\"ak\",\"al\",\"bj\",\"bk\",\"bl\",\"cj\",\"ck\",\"cl\"]"
-    }
+    { "id": 1, "input": "digits = \"23\"", "expected": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]" },
+    { "id": 2, "input": "digits = \"\"", "expected": "[]" },
+    { "id": 3, "input": "digits = \"2\"", "expected": "[\"a\",\"b\",\"c\"]" },
+    { "id": 4, "input": "digits = \"234\"", "expected": "[\"adg\",\"adh\",\"adi\",\"aeg\",\"aeh\",\"aei\",\"afg\",\"afh\",\"afi\",\"bdg\",\"bdh\",\"bdi\",\"beg\",\"beh\",\"bei\",\"bfg\",\"bfh\",\"bfi\",\"cdg\",\"cdh\",\"cdi\",\"ceg\",\"ceh\",\"cei\",\"cfg\",\"cfh\",\"cfi\"]" },
+    { "id": 5, "input": "digits = \"9\"", "expected": "[\"w\",\"x\",\"y\",\"z\"]" },
+    { "id": 6, "input": "digits = \"79\"", "expected": "[\"pw\",\"px\",\"py\",\"pz\",\"qw\",\"qx\",\"qy\",\"qz\",\"rw\",\"rx\",\"ry\",\"rz\",\"sw\",\"sx\",\"sy\",\"sz\"]" },
+    { "id": 7, "input": "digits = \"22\"", "expected": "[\"aa\",\"ab\",\"ac\",\"ba\",\"bb\",\"bc\",\"ca\",\"cb\",\"cc\"]" },
+    { "id": 8, "input": "digits = \"567\"", "expected": "[\"jmp\",\"jmq\",\"jmr\",\"jms\",\"jnp\",\"jnq\",\"jnr\",\"jns\",\"jop\",\"joq\",\"jor\",\"jos\",\"kmp\",\"kmq\",\"kmr\",\"kms\",\"knp\",\"knq\",\"knr\",\"kns\",\"kop\",\"koq\",\"kor\",\"kos\",\"lmp\",\"lmq\",\"lmr\",\"lms\",\"lnp\",\"lnq\",\"lnr\",\"lns\",\"lop\",\"loq\",\"lor\",\"los\"]" },
+    { "id": 9, "input": "digits = \"37\"", "expected": "[\"dp\",\"dq\",\"dr\",\"ds\",\"ep\",\"eq\",\"er\",\"es\",\"fp\",\"fq\",\"fr\",\"fs\"]" },
+    { "id": 10, "input": "digits = \"48\"", "expected": "[\"gt\",\"gu\",\"gv\",\"ht\",\"hu\",\"hv\",\"it\",\"iu\",\"iv\"]" },
+    { "id": 11, "input": "digits = \"26\"", "expected": "[\"am\",\"an\",\"ao\",\"bm\",\"bn\",\"bo\",\"cm\",\"cn\",\"co\"]" },
+    { "id": 12, "input": "digits = \"25\"", "expected": "[\"aj\",\"ak\",\"al\",\"bj\",\"bk\",\"bl\",\"cj\",\"ck\",\"cl\"]" }
   ],
-  "templates": {}
+  "templates": {
+    "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> letterCombinations(string digits) {\n        // Write your solution here\n        return {};\n    }\n};\n\nint main() {\n    Solution solution;\n    string inputLine;\n    getline(cin, inputLine);\n\n    string digits;\n    size_t start = inputLine.find(\"digits = \\\"\");\n    if (start != string::npos) {\n        start += 10;\n        size_t end = inputLine.find('\"', start);\n        digits = inputLine.substr(start, end - start);\n    }\n\n    vector<string> result = solution.letterCombinations(digits);\n    cout << \"[\";\n    for (size_t i = 0; i < result.size(); i++) {\n        cout << '\"' << result[i] << '\"';\n        if (i < result.size() - 1) cout << \",\";\n    }\n    cout << \"]\" << endl;\n    return 0;\n}",
+
+    "python": "class Solution:\n    def letterCombinations(self, digits: str):\n        # Write your solution here\n        return []\n\nif __name__ == \"__main__\":\n    import re\n    solution = Solution()\n\n    input_line = input().strip()\n    match = re.search(r'digits = \\\"(.*?)\\\"', input_line)\n    digits = match.group(1) if match else \"\"\n\n    result = solution.letterCombinations(digits)\n    print(result)",
+
+    "javascript": "class Solution {\n    letterCombinations(digits) {\n        // Write your solution here\n        return [];\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const match = inputLine.match(/digits = \\\"(.*?)\\\"/);\n    const digits = match ? match[1] : '';\n    const result = solution.letterCombinations(digits);\n    console.log(JSON.stringify(result));\n    rl.close();\n});",
+
+    "java": "import java.util.*;\n\nclass Solution {\n    public List<String> letterCombinations(String digits) {\n        // Write your solution here\n        return new ArrayList<>();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n        String inputLine = scanner.nextLine();\n\n        String digits = \"\";\n        int start = inputLine.indexOf(\"digits = \\\"\");\n        if (start != -1) {\n            start += 10;\n            int end = inputLine.indexOf('\"', start);\n            digits = inputLine.substring(start, end);\n        }\n\n        List<String> result = solution.letterCombinations(digits);\n        System.out.print(\"[\");\n        for (int i = 0; i < result.size(); i++) {\n            System.out.print(\"\\\"\" + result.get(i) + \"\\\"\");\n            if (i < result.size() - 1) System.out.print(\",\");\n        }\n        System.out.println(\"]\");\n        scanner.close();\n    }\n}"
+  }
 }
