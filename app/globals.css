@@ -140,4 +140,80 @@
   .slide-in {
     animation: slide-in 0.5s ease-out;
   }
+
+  /* Custom Orange Arrow Cursor */
+  * {
+    cursor: url('/orange-cursor.svg') 0 0, auto !important;
+  }
+
+  a, button, input, select, textarea, [role="button"], [onclick], label {
+    cursor: url('/orange-cursor.svg') 0 0, pointer !important;
+  }
+
+  *::selection {
+    background-color: rgba(255, 107, 53, 0.3);
+  }
+
+  /* Custom Scrollbar - Orange Theme */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff6b35 0%, #ff8540 100%);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff8540 0%, #ff6b35 100%);
+    background-clip: padding-box;
+  }
+
+  /* Firefox Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #ff6b35 transparent;
+  }
+
+  /* Top Loading Bar */
+  .loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 9999;
+    background: linear-gradient(90deg, #ff6b35 0%, #ff8540 50%, #ff6b35 100%);
+    background-size: 200% 100%;
+    animation: loading-bar-animation 1.5s linear infinite;
+    transform-origin: left;
+  }
+
+  @keyframes loading-bar-animation {
+    0% {
+      background-position: 0% 0%;
+    }
+    100% {
+      background-position: 200% 0%;
+    }
+  }
+
+  .loading-bar.progress {
+    animation: none;
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .loading-bar.complete {
+    transform: scaleX(1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
 }

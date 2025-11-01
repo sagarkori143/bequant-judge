@@ -1,0 +1,95 @@
+{
+  "id": 7,
+  "title": "Reverse Integer",
+  "difficulty": "Easy",
+  "category": "Math",
+  "description": "Given a signed 32-bit integer x, return x with its digits reversed. If reversing x causes the value to go outside the signed 32-bit integer range [-2^31, 2^31 - 1], then return 0.",
+  "examples": [
+    {
+      "input": "x = 123",
+      "output": "321",
+      "explanation": ""
+    },
+    {
+      "input": "x = -123",
+      "output": "-321",
+      "explanation": ""
+    },
+    {
+      "input": "x = 120",
+      "output": "21",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "-2^31 <= x <= 2^31 - 1"
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "x = 123",
+      "expected": "321"
+    },
+    {
+      "id": 2,
+      "input": "x = -123",
+      "expected": "-321"
+    },
+    {
+      "id": 3,
+      "input": "x = 120",
+      "expected": "21"
+    },
+    {
+      "id": 4,
+      "input": "x = 0",
+      "expected": "0"
+    },
+    {
+      "id": 5,
+      "input": "x = 1534236469",
+      "expected": "0"
+    },
+    {
+      "id": 6,
+      "input": "x = -2147483648",
+      "expected": "0"
+    },
+    {
+      "id": 7,
+      "input": "x = 2147483647",
+      "expected": "0"
+    },
+    {
+      "id": 8,
+      "input": "x = 123456789",
+      "expected": "987654321"
+    },
+    {
+      "id": 9,
+      "input": "x = -123456789",
+      "expected": "-987654321"
+    },
+    {
+      "id": 10,
+      "input": "x = 100",
+      "expected": "1"
+    },
+    {
+      "id": 11,
+      "input": "x = -100",
+      "expected": "-1"
+    },
+    {
+      "id": 12,
+      "input": "x = 900000",
+      "expected": "9"
+    }
+  ],
+  "templates": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <sstream>\n#include <climits>\nusing namespace std;\n\nclass Solution {\n        public:\n            int reverse(int x) {\n                // Write your solution here\n                return {};\n            }\n        }\n    };\n\n    int main() {\n        Solution solution;\n        string inputLine;\n        getline(cin, inputLine);\n\n        int x = 0;\n        size_t xStart = inputLine.find(\"x = \");\n        if (xStart != string::npos) {\n                xStart += 4;\n                size_t xEnd = inputLine.find(',', xStart);\n                if (xEnd == string::npos) xEnd = inputLine.length();\n                    stringstream ss(inputLine.substr(xStart, xEnd - xStart));\n                    ss >> x;\n                    return 0;\n                }\n\n                int result = solution.reverse(x);\n                cout << result << endl;\n    }",
+    "python": "class Solution:\n    def reverse(self, x):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            x_match = re.search(r'x = (-?\\d+)', input_line)\n            x = int(x_match.group(1)) if x_match else 0\n\n            result = solution.reverse(x)\n            print(result)",
+    "javascript": "class Solution {\n        reverse(x) {\n            // Write your solution here\n            return [];\n\n        }\n\n        result *= sign;\n\n        if (result < -2147483648 || result > 2147483647) {\n            }\n\n        }\n    }\n\n    const readline = require('readline');\n    const rl = readline.createInterface({\n        input: process.stdin,\n        output: process.stdout\n    });\n\n    rl.on('line', (inputLine) => {\n        const solution = new Solution();\n\n        const xMatch = inputLine.match(/x = (-?\\d+)/);\n        const x = xMatch ? parseInt(xMatch[1]) : 0;\n\n        const result = solution.reverse(x);\n        console.log(result);\n\n        rl.close();\n    });",
+    "java": "import java.util.*;\n\nclass Solution {\n        public int reverse(int x) {\n            // Write your solution here\n            return 0;\n\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n\n        String inputLine = scanner.nextLine();\n\n        int x = 0;\n        int xStart = inputLine.indexOf(\"x = \");\n        if (xStart != -1) {\n                xStart += 4;\n                int xEnd = inputLine.indexOf(',', xStart);\n                if (xEnd == -1) xEnd = inputLine.length();\n                x = Integer.parseInt(inputLine.substring(xStart, xEnd).trim());\n            }\n\n            int result = solution.reverse(x);\n            System.out.println(result);\n\n            scanner.close();\n        }\n    }"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": 10,
+  "title": "Regular Expression Matching",
+  "difficulty": "Hard",
+  "category": "String",
+  "description": "Given an input string s and a pattern p, implement regular expression matching with support for '.' and '*' where:\n\n'.' Matches any single character.\n'*' Matches zero or more of the preceding element.\n\nThe matching should cover the entire input string (not partial).",
+  "examples": [
+    {
+      "input": "s = \"aa\", p = \"a\"",
+      "output": "false",
+      "explanation": "\"a\" does not match the entire string \"aa\"."
+    },
+    {
+      "input": "s = \"aa\", p = \"a*\"",
+      "output": "true",
+      "explanation": "'*' means zero or more of the preceding element, 'a'. Therefore, by repeating 'a' once, it becomes \"aa\"."
+    },
+    {
+      "input": "s = \"ab\", p = \".*\"",
+      "output": "true",
+      "explanation": "\".*\" means \"zero or more (*) of any character (.)\"."
+    }
+  ],
+  "constraints": [
+    "1 <= s.length <= 20",
+    "1 <= p.length <= 20",
+    "s contains only lowercase English letters.",
+    "p contains only lowercase English letters, '.', and '*'.",
+    "It is guaranteed for each appearance of the character '*', there will be a previous valid character to match."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "s = \"aa\", p = \"a\"",
+      "expected": "false"
+    },
+    {
+      "id": 2,
+      "input": "s = \"aa\", p = \"a*\"",
+      "expected": "true"
+    },
+    {
+      "id": 3,
+      "input": "s = \"ab\", p = \".*\"",
+      "expected": "true"
+    },
+    {
+      "id": 4,
+      "input": "s = \"aab\", p = \"c*a*b\"",
+      "expected": "true"
+    },
+    {
+      "id": 5,
+      "input": "s = \"mississippi\", p = \"mis*is*p*.\"",
+      "expected": "false"
+    },
+    {
+      "id": 6,
+      "input": "s = \"ab\", p = \".*c\"",
+      "expected": "false"
+    },
+    {
+      "id": 7,
+      "input": "s = \"aaa\", p = \"a*a\"",
+      "expected": "true"
+    },
+    {
+      "id": 8,
+      "input": "s = \"aaa\", p = \"ab*a\"",
+      "expected": "false"
+    },
+    {
+      "id": 9,
+      "input": "s = \"a\", p = \".*\"",
+      "expected": "true"
+    },
+    {
+      "id": 10,
+      "input": "s = \"a\", p = \"a*\"",
+      "expected": "true"
+    },
+    {
+      "id": 11,
+      "input": "s = \"\", p = \".*\"",
+      "expected": "true"
+    },
+    {
+      "id": 12,
+      "input": "s = \"ab\", p = \".\"",
+      "expected": "false"
+    }
+  ],
+  "templates": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            bool isMatch(string& s, string& p) {\n                // Write your solution here\n                return {};\n            }\n\n            for (int i = 1; i <= m; i++) {\n                    for (int j = 1; j <= n; j++) {\n                            if (p[j - 1] == '*') {\n                                    dp[i][j] = dp[i][j - 2] || (dp[i - 1][j] && (s[i - 1] == p[j - 2] || p[j - 2] == '.'));\n                                } else {\n                                dp[i][j] = dp[i - 1][j - 1] && (s[i - 1] == p[j - 1] || p[j - 1] == '.');\n                            }\n                        }\n                    }\n                }\n            };\n\n            int main() {\n                Solution solution;\n                string inputLine;\n                getline(cin, inputLine);\n\n                string s;\n                size_t sStart = inputLine.find(\"s = \\\"\");\n                if (sStart != string::npos) {\n                        sStart += 5;\n                        size_t sEnd = inputLine.find('\\\"', sStart);\n                        if (sEnd != string::npos) s = inputLine.substr(sStart, sEnd - sStart);\n                            return {};\n                        }\n\n                        string p;\n                        size_t pStart = inputLine.find(\"p = \\\"\");\n                        if (pStart != string::npos) {\n                                pStart += 5;\n                                size_t pEnd = inputLine.find('\\\"', pStart);\n                                if (pEnd != string::npos) p = inputLine.substr(pStart, pEnd - pStart);\n                                }\n\n                                bool result = solution.isMatch(s, p);\n                                cout << (result ? \"true\" : \"false\") << endl;\n    }",
+    "python": "class Solution:\n    def isMatch(self, s, p):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            s_match = re.search(r's = \"(.*?)\"', input_line)\n            s = s_match.group(1) if s_match else \"\"\n\n            p_match = re.search(r'p = \"(.*?)\"', input_line)\n            p = p_match.group(1) if p_match else \"\"\n\n            result = solution.isMatch(s, p)\n            print(\"true\" if result else \"false\")",
+    "javascript": "class Solution {\n        isMatch(s, p) {\n            // Write your solution here\n            return false;\n\n        }\n\n        for (let i = 1; i <= m; i++) {\n                for (let j = 1; j <= n; j++) {\n                        if (p[j - 1] === '*') {\n                                dp[i][j] = dp[i][j - 2] || (dp[i - 1][j] && (s[i - 1] === p[j - 2] || p[j - 2] === '.'));\n                            } else {\n                            dp[i][j] = dp[i - 1][j - 1] && (s[i - 1] === p[j - 1] || p[j - 1] === '.');\n                        }\n                    }\n                }\n\n            }\n        }\n\n        const readline = require('readline');\n        const rl = readline.createInterface({\n            input: process.stdin,\n            output: process.stdout\n        });\n\n        rl.on('line', (inputLine) => {\n            const solution = new Solution();\n\n            const sMatch = inputLine.match(/s = \"(.*?)\"/);\n            const s = sMatch ? sMatch[1] : \"\";\n\n            const pMatch = inputLine.match(/p = \"(.*?)\"/);\n            const p = pMatch ? pMatch[1] : \"\";\n\n            const result = solution.isMatch(s, p);\n            console.log(result ? \"true\" : \"false\");\n\n            rl.close();\n        });",
+    "java": "import java.util.*;\n\nclass Solution {\n        public boolean isMatch(String s, String p) {\n            // Write your solution here\n            return false;\n\n        }\n\n        for (int i = 1; i <= m; i++) {\n                for (int j = 1; j <= n; j++) {\n                        if (p.charAt(j - 1) == '*') {\n                                dp[i][j] = dp[i][j - 2] || (dp[i - 1][j] && (s.charAt(i - 1) == p.charAt(j - 2) || p.charAt(j - 2) == '.'));\n                            } else {\n                            dp[i][j] = dp[i - 1][j - 1] && (s.charAt(i - 1) == p.charAt(j - 1) || p.charAt(j - 1) == '.');\n                        }\n                    }\n                }\n\n            }\n        }\n\n        public class Main {\n            public static void main(String[] args) {\n                Solution solution = new Solution();\n                Scanner scanner = new Scanner(System.in);\n\n                String inputLine = scanner.nextLine();\n\n                String s = \"\";\n                int sStart = inputLine.indexOf(\"s = \\\"\");\n                if (sStart != -1) {\n                        sStart += 5;\n                        int sEnd = inputLine.indexOf('\\\"', sStart);\n                        if (sEnd != -1) s = inputLine.substring(sStart, sEnd);\n                    }\n\n                    String p = \"\";\n                    int pStart = inputLine.indexOf(\"p = \\\"\");\n                    if (pStart != -1) {\n                            pStart += 5;\n                            int pEnd = inputLine.indexOf('\\\"', pStart);\n                            if (pEnd != -1) p = inputLine.substring(pStart, pEnd);\n                        }\n\n                        boolean result = solution.isMatch(s, p);\n                        System.out.println(result ? \"true\" : \"false\");\n\n                        scanner.close();\n                    }\n                }"
+  }
+}

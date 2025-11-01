@@ -1,0 +1,96 @@
+{
+  "id": 0,
+  "title": "Count Unique Characters",
+  "difficulty": "Easy",
+  "category": "String",
+  "description": "Given a string, count the number of unique characters in it. Return the count of distinct characters.",
+  "examples": [
+    {
+      "input": "s = \"hello\"",
+      "output": "4",
+      "explanation": "The string \"hello\" has 4 unique characters: 'h', 'e', 'l', 'o'."
+    },
+    {
+      "input": "s = \"abcabc\"",
+      "output": "3",
+      "explanation": "The string \"abcabc\" has 3 unique characters: 'a', 'b', 'c'."
+    },
+    {
+      "input": "s = \"programming\"",
+      "output": "8",
+      "explanation": "The string \"programming\" has 8 unique characters: 'p', 'r', 'o', 'g', 'a', 'm', 'i', 'n'."
+    }
+  ],
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of only lowercase English letters."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "s = \"hello\"",
+      "expected": "4"
+    },
+    {
+      "id": 2,
+      "input": "s = \"abcabc\"",
+      "expected": "3"
+    },
+    {
+      "id": 3,
+      "input": "s = \"programming\"",
+      "expected": "8"
+    },
+    {
+      "id": 4,
+      "input": "s = \"a\"",
+      "expected": "1"
+    },
+    {
+      "id": 5,
+      "input": "s = \"aaaa\"",
+      "expected": "1"
+    },
+    {
+      "id": 6,
+      "input": "s = \"abcdef\"",
+      "expected": "6"
+    },
+    {
+      "id": 7,
+      "input": "s = \"leetcode\"",
+      "expected": "6"
+    },
+    {
+      "id": 8,
+      "input": "s = \"aabbcc\"",
+      "expected": "3"
+    },
+    {
+      "id": 9,
+      "input": "s = \"unique\"",
+      "expected": "5"
+    },
+    {
+      "id": 10,
+      "input": "s = \"mississippi\"",
+      "expected": "4"
+    },
+    {
+      "id": 11,
+      "input": "s = \"abcdefghijklmnopqrstuvwxyz\"",
+      "expected": "26"
+    },
+    {
+      "id": 12,
+      "input": "s = \"aaabbbccc\"",
+      "expected": "3"
+    }
+  ],
+  "templates": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <unordered_set>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            int countUniqueCharacters(string& s) {\n                // Write your solution here\n                return {};\n            }\n        };\n\n        int main() {\n            Solution solution;\n\n            // Read entire input line (format: \"s = \\\"hello\\\"\")\n            string inputLine;\n            getline(cin, inputLine);\n\n            // Parse s string: \"s = \\\"hello\\\"\"\n            string s;\n            size_t sStart = inputLine.find(\"s = \\\"\");\n            if (sStart != string::npos) {\n                    sStart += 5; // Skip \"s = \\\"\"\n                    size_t sEnd = inputLine.find('\\\"', sStart);\n                    if (sEnd != string::npos) {\n                            s = inputLine.substr(sStart, sEnd - sStart);\n                            return 0;\n                        }\n                    }\n\n                    int result = solution.countUniqueCharacters(s);\n\n                    // Output result\n                    cout << result << endl;\n\n                    return {};\n                }",
+    "python": "class Solution:\n    def countUniqueCharacters(self, s):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n\n            # Read input line\n            input_line = input().strip()\n\n            # Parse s string: \"s = \\\"hello\\\"\"\n            import re\n            s_match = re.search(r's = \"(.*?)\"', input_line)\n            s = \"\"\n            if s_match:\n                s = s_match.group(1)\n\n                result = solution.countUniqueCharacters(s)\n\n                # Output result\n                print(result)",
+    "javascript": "class Solution {\n        countUniqueCharacters(s) {\n            // Write your solution here\n            return 0;\n\n        }\n    }\n\n    // Read input\n    const readline = require('readline');\n    const rl = readline.createInterface({\n        input: process.stdin,\n        output: process.stdout\n    });\n\n    rl.on('line', (inputLine) => {\n        const solution = new Solution();\n\n        // Parse s string: \"s = \\\"hello\\\"\"\n        const sMatch = inputLine.match(/s = \"(.*?)\"/);\n        let s = \"\";\n        if (sMatch) {\n                s = sMatch[1];\n            }\n\n            const result = solution.countUniqueCharacters(s);\n\n            // Output result\n            console.log(result);\n\n            rl.close();\n        });",
+    "java": "import java.util.*;\n\nclass Solution {\n        public int countUniqueCharacters(String s) {\n            // Write your solution here\n            return 0;\n\n        }\n    }\n\n    public class Main {\n        public static void main(String[] args) {\n            Solution solution = new Solution();\n            Scanner scanner = new Scanner(System.in);\n\n            String inputLine = scanner.nextLine();\n\n            // Parse s string: \"s = \\\"hello\\\"\"\n            String s = \"\";\n            int sStart = inputLine.indexOf(\"s = \\\"\");\n            if (sStart != -1) {\n                    sStart += 5; // Skip \"s = \\\"\"\n                    int sEnd = inputLine.indexOf('\\\"', sStart);\n                    if (sEnd != -1) {\n                            s = inputLine.substring(sStart, sEnd);\n                        }\n                    }\n\n                    int result = solution.countUniqueCharacters(s);\n\n                    // Output result\n                    System.out.println(result);\n\n                    scanner.close();\n                }\n            }"
+  }
+}

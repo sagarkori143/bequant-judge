@@ -16,6 +16,14 @@ interface Problem {
 
 const PROBLEMS: Problem[] = [
   {
+    id: 0,
+    title: "Count Unique Characters",
+    difficulty: "Easy",
+    category: "String",
+    acceptance: 85.2,
+    solved: false,
+  },
+  {
     id: 1,
     title: "Two Sum",
     difficulty: "Easy",

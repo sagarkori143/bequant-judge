@@ -1,0 +1,86 @@
+{
+  "id": 28,
+  "title": "Find the Index of the First Occurrence in a String",
+  "difficulty": "Easy",
+  "category": "String",
+  "description": "Given two strings needle and haystack, return the index of the first occurrence of needle in haystack, or -1 if needle is not part of haystack.",
+  "examples": [
+    {
+      "input": "haystack = \"sadbutsad\", needle = \"sad\"",
+      "output": "0",
+      "explanation": "The first occurrence of \"sad\" is at index 0."
+    },
+    {
+      "input": "haystack = \"leetcode\", needle = \"leeto\"",
+      "output": "-1",
+      "explanation": "\"leeto\" did not occur in \"leetcode\", so we return -1."
+    }
+  ],
+  "constraints": [
+    "1 <= haystack.length, needle.length <= 10^4",
+    "haystack and needle consist of only lowercase English characters."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "haystack = \"sadbutsad\", needle = \"sad\"",
+      "expected": "0"
+    },
+    {
+      "id": 2,
+      "input": "haystack = \"leetcode\", needle = \"leeto\"",
+      "expected": "-1"
+    },
+    {
+      "id": 3,
+      "input": "haystack = \"hello\", needle = \"ll\"",
+      "expected": "2"
+    },
+    {
+      "id": 4,
+      "input": "haystack = \"a\", needle = \"a\"",
+      "expected": "0"
+    },
+    {
+      "id": 5,
+      "input": "haystack = \"abc\", needle = \"c\"",
+      "expected": "2"
+    },
+    {
+      "id": 6,
+      "input": "haystack = \"mississippi\", needle = \"issip\"",
+      "expected": "4"
+    },
+    {
+      "id": 7,
+      "input": "haystack = \"aaaaa\", needle = \"bba\"",
+      "expected": "-1"
+    },
+    {
+      "id": 8,
+      "input": "haystack = \"hello\", needle = \"hello\"",
+      "expected": "0"
+    },
+    {
+      "id": 9,
+      "input": "haystack = \"test\", needle = \"est\"",
+      "expected": "1"
+    },
+    {
+      "id": 10,
+      "input": "haystack = \"ababc\", needle = \"abc\"",
+      "expected": "2"
+    },
+    {
+      "id": 11,
+      "input": "haystack = \"aaa\", needle = \"aaaa\"",
+      "expected": "-1"
+    },
+    {
+      "id": 12,
+      "input": "haystack = \"abcabc\", needle = \"abc\"",
+      "expected": "0"
+    }
+  ],
+  "templates": {}
+}

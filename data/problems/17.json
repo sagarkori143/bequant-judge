@@ -1,0 +1,91 @@
+{
+  "id": 17,
+  "title": "Letter Combinations of a Phone Number",
+  "difficulty": "Medium",
+  "category": "String",
+  "description": "Given a string containing digits from 2-9 inclusive, return all possible letter combinations that the number could represent. Return the answer in any order. A mapping of digits to letters (just like on the telephone buttons) is given below. Note that 1 does not map to any letters.",
+  "examples": [
+    {
+      "input": "digits = \"23\"",
+      "output": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]",
+      "explanation": ""
+    },
+    {
+      "input": "digits = \"\"",
+      "output": "[]",
+      "explanation": ""
+    },
+    {
+      "input": "digits = \"2\"",
+      "output": "[\"a\",\"b\",\"c\"]",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "0 <= digits.length <= 4",
+    "digits[i] is a digit in the range ['2', '9']."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "digits = \"23\"",
+      "expected": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]"
+    },
+    {
+      "id": 2,
+      "input": "digits = \"\"",
+      "expected": "[]"
+    },
+    {
+      "id": 3,
+      "input": "digits = \"2\"",
+      "expected": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "id": 4,
+      "input": "digits = \"234\"",
+      "expected": "[\"adg\",\"adh\",\"adi\",\"aeg\",\"aeh\",\"aei\",\"afg\",\"afh\",\"afi\",\"bdg\",\"bdh\",\"bdi\",\"beg\",\"beh\",\"bei\",\"bfg\",\"bfh\",\"bfi\",\"cdg\",\"cdh\",\"cdi\",\"ceg\",\"ceh\",\"cei\",\"cfg\",\"cfh\",\"cfi\"]"
+    },
+    {
+      "id": 5,
+      "input": "digits = \"9\"",
+      "expected": "[\"w\",\"x\",\"y\",\"z\"]"
+    },
+    {
+      "id": 6,
+      "input": "digits = \"79\"",
+      "expected": "[\"pw\",\"px\",\"py\",\"pz\",\"qw\",\"qx\",\"qy\",\"qz\",\"rw\",\"rx\",\"ry\",\"rz\",\"sw\",\"sx\",\"sy\",\"sz\"]"
+    },
+    {
+      "id": 7,
+      "input": "digits = \"22\"",
+      "expected": "[\"aa\",\"ab\",\"ac\",\"ba\",\"bb\",\"bc\",\"ca\",\"cb\",\"cc\"]"
+    },
+    {
+      "id": 8,
+      "input": "digits = \"567\"",
+      "expected": "[\"jmp\",\"jmq\",\"jmr\",\"jms\",\"jnp\",\"jnq\",\"jnr\",\"jns\",\"jop\",\"joq\",\"jor\",\"jos\",\"kmp\",\"kmq\",\"kmr\",\"kms\",\"knp\",\"knq\",\"knr\",\"kns\",\"kop\",\"koq\",\"kor\",\"kos\",\"lmp\",\"lmq\",\"lmr\",\"lms\",\"lnp\",\"lnq\",\"lnr\",\"lns\",\"lop\",\"loq\",\"lor\",\"los\"]"
+    },
+    {
+      "id": 9,
+      "input": "digits = \"37\"",
+      "expected": "[\"dp\",\"dq\",\"dr\",\"ds\",\"ep\",\"eq\",\"er\",\"es\",\"fp\",\"fq\",\"fr\",\"fs\"]"
+    },
+    {
+      "id": 10,
+      "input": "digits = \"48\"",
+      "expected": "[\"gt\",\"gu\",\"gv\",\"ht\",\"hu\",\"hv\",\"it\",\"iu\",\"iv\"]"
+    },
+    {
+      "id": 11,
+      "input": "digits = \"26\"",
+      "expected": "[\"am\",\"an\",\"ao\",\"bm\",\"bn\",\"bo\",\"cm\",\"cn\",\"co\"]"
+    },
+    {
+      "id": 12,
+      "input": "digits = \"25\"",
+      "expected": "[\"aj\",\"ak\",\"al\",\"bj\",\"bk\",\"bl\",\"cj\",\"ck\",\"cl\"]"
+    }
+  ],
+  "templates": {}
+}

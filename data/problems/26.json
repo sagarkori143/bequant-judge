@@ -1,0 +1,87 @@
+{
+  "id": 26,
+  "title": "Remove Duplicates from Sorted Array",
+  "difficulty": "Easy",
+  "category": "Array",
+  "description": "Given an integer array nums sorted in non-decreasing order, remove the duplicates in-place such that each unique element appears only once. The relative order of the elements should be kept the same. Then return the number of unique elements in nums. Consider the number of unique elements of nums to be k, to get accepted, you need to do the following things:\n\n- Change the array nums such that the first k elements of nums contain the unique elements in the order they were present in nums initially. The remaining elements of nums are not important as well as the size of nums.\n- Return k.",
+  "examples": [
+    {
+      "input": "nums = [1,1,2]",
+      "output": "2",
+      "explanation": "Your function should return k = 2, with the first two elements of nums being 1 and 2 respectively."
+    },
+    {
+      "input": "nums = [0,0,1,1,1,2,2,3,3,4]",
+      "output": "5",
+      "explanation": "Your function should return k = 5, with the first five elements of nums being 0, 1, 2, 3, and 4 respectively."
+    }
+  ],
+  "constraints": [
+    "1 <= nums.length <= 3 * 10^4",
+    "-100 <= nums[i] <= 100",
+    "nums is sorted in non-decreasing order."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "nums = [1,1,2]",
+      "expected": "2"
+    },
+    {
+      "id": 2,
+      "input": "nums = [0,0,1,1,1,2,2,3,3,4]",
+      "expected": "5"
+    },
+    {
+      "id": 3,
+      "input": "nums = [1,1,1]",
+      "expected": "1"
+    },
+    {
+      "id": 4,
+      "input": "nums = [1,2,3]",
+      "expected": "3"
+    },
+    {
+      "id": 5,
+      "input": "nums = [1,1,2,2,3,3]",
+      "expected": "3"
+    },
+    {
+      "id": 6,
+      "input": "nums = [0]",
+      "expected": "1"
+    },
+    {
+      "id": 7,
+      "input": "nums = [1,2,2,3]",
+      "expected": "3"
+    },
+    {
+      "id": 8,
+      "input": "nums = [-1,-1,0,0,1,1]",
+      "expected": "3"
+    },
+    {
+      "id": 9,
+      "input": "nums = [1,1,1,2,2,3,3,3,4]",
+      "expected": "4"
+    },
+    {
+      "id": 10,
+      "input": "nums = [1,2,2,2,3,3,4,5,5]",
+      "expected": "5"
+    },
+    {
+      "id": 11,
+      "input": "nums = [0,0,0,0]",
+      "expected": "1"
+    },
+    {
+      "id": 12,
+      "input": "nums = [1,1,2,3,3,4,4,5]",
+      "expected": "5"
+    }
+  ],
+  "templates": {}
+}

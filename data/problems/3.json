@@ -1,0 +1,96 @@
+{
+  "id": 3,
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "Medium",
+  "category": "String",
+  "description": "Given a string s, find the length of the longest substring without repeating characters.",
+  "examples": [
+    {
+      "input": "s = \"abcabcbb\"",
+      "output": "3",
+      "explanation": "The answer is \"abc\", with the length of 3."
+    },
+    {
+      "input": "s = \"bbbbb\"",
+      "output": "1",
+      "explanation": "The answer is \"b\", with the length of 1."
+    },
+    {
+      "input": "s = \"pwwkew\"",
+      "output": "3",
+      "explanation": "The answer is \"wke\", with the length of 3."
+    }
+  ],
+  "constraints": [
+    "0 <= s.length <= 5 * 10^4",
+    "s consists of English letters, digits, symbols and spaces."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "s = \"abcabcbb\"",
+      "expected": "3"
+    },
+    {
+      "id": 2,
+      "input": "s = \"bbbbb\"",
+      "expected": "1"
+    },
+    {
+      "id": 3,
+      "input": "s = \"pwwkew\"",
+      "expected": "3"
+    },
+    {
+      "id": 4,
+      "input": "s = \"\"",
+      "expected": "0"
+    },
+    {
+      "id": 5,
+      "input": "s = \"abcdef\"",
+      "expected": "6"
+    },
+    {
+      "id": 6,
+      "input": "s = \"dvdf\"",
+      "expected": "3"
+    },
+    {
+      "id": 7,
+      "input": "s = \"abcdeabc\"",
+      "expected": "5"
+    },
+    {
+      "id": 8,
+      "input": "s = \"tmmzuxt\"",
+      "expected": "5"
+    },
+    {
+      "id": 9,
+      "input": "s = \"aab\"",
+      "expected": "2"
+    },
+    {
+      "id": 10,
+      "input": "s = \"ohvhjdml\"",
+      "expected": "6"
+    },
+    {
+      "id": 11,
+      "input": "s = \"bbtablud\"",
+      "expected": "6"
+    },
+    {
+      "id": 12,
+      "input": "s = \"abcabcbb\"",
+      "expected": "3"
+    }
+  ],
+  "templates": {
+    "cpp": "#include <iostream>\n#include <string>\n#include <unordered_map>\n#include <algorithm>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            int lengthOfLongestSubstring(string& s) {\n                // Write your solution here\n                return {};\n            }\n        }\n    };\n\n    int main() {\n        Solution solution;\n\n        string inputLine;\n        getline(cin, inputLine);\n\n        string s;\n        size_t sStart = inputLine.find(\"s = \\\"\");\n        if (sStart != string::npos) {\n                sStart += 5;\n                size_t sEnd = inputLine.find('\\\"', sStart);\n                if (sEnd != string::npos) {\n                        s = inputLine.substr(sStart, sEnd - sStart);\n                        return 0;\n                    }\n                }\n\n                int result = solution.lengthOfLongestSubstring(s);\n                cout << result << endl;\n    }",
+    "python": "class Solution:\n    def lengthOfLongestSubstring(self, s):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n\n            s_match = re.search(r's = \"(.*?)\"', input_line)\n            s = \"\"\n            if s_match:\n                s = s_match.group(1)\n\n                result = solution.lengthOfLongestSubstring(s)\n                print(result)",
+    "javascript": "class Solution {\n        lengthOfLongestSubstring(s) {\n            // Write your solution here\n            return 0;\n\n        }\n\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n\n    const sMatch = inputLine.match(/s = \"(.*?)\"/);\n    let s = \"\";\n    if (sMatch) {\n            s = sMatch[1];\n        }\n\n        const result = solution.lengthOfLongestSubstring(s);\n        console.log(result);\n\n        rl.close();\n    });",
+    "java": "import java.util.*;\n\nclass Solution {\n        public int lengthOfLongestSubstring(String s) {\n            // Write your solution here\n            return 0;\n\n        }\n\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n\n        String inputLine = scanner.nextLine();\n\n        String s = \"\";\n        int sStart = inputLine.indexOf(\"s = \\\"\");\n        if (sStart != -1) {\n                sStart += 5;\n                int sEnd = inputLine.indexOf('\\\"', sStart);\n                if (sEnd != -1) {\n                        s = inputLine.substring(sStart, sEnd);\n                    }\n                }\n\n                int result = solution.lengthOfLongestSubstring(s);\n                System.out.println(result);\n\n                scanner.close();\n            }\n        }"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": 11,
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "category": "Array",
+  "description": "You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]). Find two lines that together with the x-axis form a container, such that the container contains the most water. Return the maximum amount of water a container can store.",
+  "examples": [
+    {
+      "input": "height = [1,8,6,2,5,4,8,3,7]",
+      "output": "49",
+      "explanation": "The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water (blue section) the container can contain is 49."
+    },
+    {
+      "input": "height = [1,1]",
+      "output": "1",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "n == height.length",
+    "2 <= n <= 10^5",
+    "0 <= height[i] <= 10^4"
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "height = [1,8,6,2,5,4,8,3,7]",
+      "expected": "49"
+    },
+    {
+      "id": 2,
+      "input": "height = [1,1]",
+      "expected": "1"
+    },
+    {
+      "id": 3,
+      "input": "height = [4,3,2,1,4]",
+      "expected": "16"
+    },
+    {
+      "id": 4,
+      "input": "height = [1,2,1]",
+      "expected": "2"
+    },
+    {
+      "id": 5,
+      "input": "height = [1,8,6,2,5,4,8,3,7]",
+      "expected": "49"
+    },
+    {
+      "id": 6,
+      "input": "height = [2,3,4,5,18,17,6]",
+      "expected": "17"
+    },
+    {
+      "id": 7,
+      "input": "height = [1,2,4,3]",
+      "expected": "4"
+    },
+    {
+      "id": 8,
+      "input": "height = [3,1,2,4,5]",
+      "expected": "12"
+    },
+    {
+      "id": 9,
+      "input": "height = [6,2,5,4,8,3,7,1]",
+      "expected": "36"
+    },
+    {
+      "id": 10,
+      "input": "height = [1,3,2,5,25,24,5]",
+      "expected": "24"
+    },
+    {
+      "id": 11,
+      "input": "height = [10,9,8,7,6,5,4,3,2,1]",
+      "expected": "25"
+    },
+    {
+      "id": 12,
+      "input": "height = [1,2,3,4,5,6,7,8,9,10]",
+      "expected": "25"
+    }
+  ],
+  "templates": {
+    "cpp": "#include <iostream>\n#include <vector>\n#include <sstream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\n        public:\n            int maxArea(vector<int>& height) {\n                // Write your solution here\n                return {};\n            }\n        }\n    };\n\n    int main() {\n        Solution solution;\n        string inputLine;\n        getline(cin, inputLine);\n\n        vector<int> height;\n        size_t heightStart = inputLine.find(\"height = [\");\n        if (heightStart != string::npos) {\n                heightStart += 11;\n                size_t heightEnd = inputLine.find(']', heightStart);\n                if (heightEnd != string::npos) {\n                        string arrayContent = inputLine.substr(heightStart, heightEnd - heightStart);\n                        stringstream ss(arrayContent);\n                        int num;\n                        while (ss >> num) {\n                                height.push_back(num);\n                                if (ss.peek() == ',') ss.ignore();\n                                return 0;\n                            }\n                        }\n                    }\n\n                    int result = solution.maxArea(height);\n                    cout << result << endl;\n    }",
+    "python": "class Solution:\n    def maxArea(self, height):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            height_match = re.search(r'height = \\[(.*?)\\]', input_line)\n            height = []\n            if height_match:\n                height_str = height_match.group(1)\n                if height_str:\n                    height = [int(x.strip()) for x in height_str.split(',')]\n\n                    result = solution.maxArea(height)\n                    print(result)",
+    "javascript": "class Solution {\n        maxArea(height) {\n            // Write your solution here\n            return 0;\n\n        }\n\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const heightMatch = inputLine.match(/height = \\[(.*?)\\]/);\n    let height = [];\n    if (heightMatch) {\n            const heightStr = heightMatch[1];\n            if (heightStr) {\n                    height = heightStr.split(',').map(x => parseInt(x.trim()));\n                }\n            }\n\n            const result = solution.maxArea(height);\n            console.log(result);\n\n            rl.close();\n        });",
+    "java": "import java.util.*;\n\nclass Solution {\n        public int maxArea(int[] height) {\n            // Write your solution here\n            return 0;\n\n        }\n\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n\n        String inputLine = scanner.nextLine();\n\n        int[] height = {};\n        int heightStart = inputLine.indexOf(\"height = [\");\n        if (heightStart != -1) {\n                heightStart += 11;\n                int heightEnd = inputLine.indexOf(']', heightStart);\n                if (heightEnd != -1) {\n                        String arrayContent = inputLine.substring(heightStart, heightEnd);\n                        String[] numStrs = arrayContent.split(\",\");\n                        height = new int[numStrs.length];\n                        for (int i = 0; i < numStrs.length; i++) {\n                                if (!numStrs[i].trim().isEmpty()) {\n                                        height[i] = Integer.parseInt(numStrs[i].trim());\n                                    }\n                                }\n                            }\n                        }\n\n                        int result = solution.maxArea(height);\n                        System.out.println(result);\n\n                        scanner.close();\n                    }\n                }"
+  }
+}

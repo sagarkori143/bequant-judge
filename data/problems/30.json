@@ -1,0 +1,93 @@
+{
+  "id": 30,
+  "title": "Substring with Concatenation of All Words",
+  "difficulty": "Hard",
+  "category": "String",
+  "description": "You are given a string s and an array of strings words. All strings of words are of the same length. A concatenated substring in s is a substring that contains all the strings of words concatenated in any order. Return the starting indices of all the concatenated substrings in s. You can return the answer in any order.",
+  "examples": [
+    {
+      "input": "s = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]",
+      "output": "[0,9]",
+      "explanation": "The substring starting at 0 is \"barfoo\". It is the concatenation of [\"bar\",\"foo\"] which is a permutation of words."
+    },
+    {
+      "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"word\"]",
+      "output": "[]",
+      "explanation": ""
+    },
+    {
+      "input": "s = \"barfoofoobarthefoobarman\", words = [\"bar\",\"foo\",\"the\"]",
+      "output": "[6,9,12]",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= s.length <= 10^4",
+    "1 <= words.length <= 5000",
+    "1 <= words[i].length <= 30",
+    "s and words[i] consist of lowercase English letters."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "s = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]",
+      "expected": "[0,9]"
+    },
+    {
+      "id": 2,
+      "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"word\"]",
+      "expected": "[]"
+    },
+    {
+      "id": 3,
+      "input": "s = \"barfoofoobarthefoobarman\", words = [\"bar\",\"foo\",\"the\"]",
+      "expected": "[6,9,12]"
+    },
+    {
+      "id": 4,
+      "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"good\"]",
+      "expected": "[8]"
+    },
+    {
+      "id": 5,
+      "input": "s = \"a\", words = [\"a\"]",
+      "expected": "[0]"
+    },
+    {
+      "id": 6,
+      "input": "s = \"ab\", words = [\"ab\"]",
+      "expected": "[0]"
+    },
+    {
+      "id": 7,
+      "input": "s = \"aaa\", words = [\"a\",\"a\"]",
+      "expected": "[0,1]"
+    },
+    {
+      "id": 8,
+      "input": "s = \"foobar\", words = [\"foo\",\"bar\"]",
+      "expected": "[0]"
+    },
+    {
+      "id": 9,
+      "input": "s = \"foobarthebarfoo\", words = [\"foo\",\"bar\"]",
+      "expected": "[0,9]"
+    },
+    {
+      "id": 10,
+      "input": "s = \"lingmindraboofooowingdingbarrwingmonkeypoundcake\", words = [\"fooo\",\"barr\",\"wing\",\"ding\",\"wing\"]",
+      "expected": "[13]"
+    },
+    {
+      "id": 11,
+      "input": "s = \"ab\", words = [\"a\",\"b\"]",
+      "expected": "[0]"
+    },
+    {
+      "id": 12,
+      "input": "s = \"abcabc\", words = [\"abc\",\"abc\"]",
+      "expected": "[0]"
+    }
+  ],
+  "templates": {}
+}

@@ -1,0 +1,92 @@
+{
+  "id": 14,
+  "title": "Longest Common Prefix",
+  "difficulty": "Easy",
+  "category": "String",
+  "description": "Write a function to find the longest common prefix string amongst an array of strings. If there is no common prefix, return an empty string \"\".",
+  "examples": [
+    {
+      "input": "strs = [\"flower\",\"flow\",\"flight\"]",
+      "output": "\"fl\"",
+      "explanation": ""
+    },
+    {
+      "input": "strs = [\"dog\",\"racecar\",\"car\"]",
+      "output": "\"\"",
+      "explanation": "There is no common prefix among the input strings."
+    }
+  ],
+  "constraints": [
+    "1 <= strs.length <= 200",
+    "0 <= strs[i].length <= 200",
+    "strs[i] consists of only lowercase English letters."
+  ],
+  "testCases": [
+    {
+      "id": 1,
+      "input": "strs = [\"flower\",\"flow\",\"flight\"]",
+      "expected": "\"fl\""
+    },
+    {
+      "id": 2,
+      "input": "strs = [\"dog\",\"racecar\",\"car\"]",
+      "expected": "\"\""
+    },
+    {
+      "id": 3,
+      "input": "strs = [\"interspecies\",\"interstellar\",\"interstate\"]",
+      "expected": "\"inters\""
+    },
+    {
+      "id": 4,
+      "input": "strs = [\"throne\",\"throne\"]",
+      "expected": "\"throne\""
+    },
+    {
+      "id": 5,
+      "input": "strs = [\"throne\",\"dungeon\"]",
+      "expected": "\"\""
+    },
+    {
+      "id": 6,
+      "input": "strs = [\"prefix\",\"prefer\",\"prepare\"]",
+      "expected": "\"pre\""
+    },
+    {
+      "id": 7,
+      "input": "strs = [\"a\"]",
+      "expected": "\"a\""
+    },
+    {
+      "id": 8,
+      "input": "strs = [\"ab\",\"a\"]",
+      "expected": "\"a\""
+    },
+    {
+      "id": 9,
+      "input": "strs = [\"\",\"b\"]",
+      "expected": "\"\""
+    },
+    {
+      "id": 10,
+      "input": "strs = [\"abab\",\"aba\",\"abc\"]",
+      "expected": "\"ab\""
+    },
+    {
+      "id": 11,
+      "input": "strs = [\"flower\",\"flower\",\"flower\"]",
+      "expected": "\"flower\""
+    },
+    {
+      "id": 12,
+      "input": "strs = [\"test\",\"testing\",\"tested\"]",
+      "expected": "\"test\""
+    }
+  ],
+  "templates": {
+    "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <sstream>\nusing namespace std;\n\nclass Solution {\n        public:\n            string longestCommonPrefix(vector<string>& strs) {\n                // Write your solution here\n                return {};\n            }\n        }\n    };\n\n    int main() {\n        Solution solution;\n        string inputLine;\n        getline(cin, inputLine);\n\n        vector<string> strs;\n        size_t strsStart = inputLine.find(\"strs = [\");\n        if (strsStart != string::npos) {\n                strsStart += 8;\n                size_t strsEnd = inputLine.find(']', strsStart);\n                if (strsEnd != string::npos) {\n                        string arrayContent = inputLine.substr(strsStart, strsEnd - strsStart);\n                        size_t pos = 0;\n                        while (pos < arrayContent.length()) {\n                                if (arrayContent[pos] == '\\\"') {\n                                        pos++;\n                                        size_t strEnd = arrayContent.find('\\\"', pos);\n                                        if (strEnd != string::npos) {\n                                                strs.push_back(arrayContent.substr(pos, strEnd - pos));\n                                                pos = strEnd + 1;\n                                                return 0;\n                                            } else break;\n                                        } else pos++;\n                                    }\n                                }\n                                return {};\n                            }\n\n                            string result = solution.longestCommonPrefix(strs);\n                            cout << \"\\\"\" << result << \"\\\"\" << endl;\n    }",
+    "python": "class Solution:\n    def longestCommonPrefix(self, strs):\n        # Write your solution here\n        pass\n        if __name__ == \"__main__\":\n            solution = Solution()\n            import re\n\n            input_line = input().strip()\n            strs_match = re.search(r'strs = \\[(.*?)\\]', input_line)\n            strs = []\n            if strs_match:\n                strs_str = strs_match.group(1)\n                if strs_str:\n                    strs = [s.strip('\\\"') for s in re.findall(r'\"([^\"]*)\"', strs_str)]\n\n                    result = solution.longestCommonPrefix(strs)\n                    print(f'\"{result}\"')",
+    "javascript": "class Solution {\n        longestCommonPrefix(strs) {\n            // Write your solution here\n            return \"\";\n\n        }\n\n    }\n}\n\nconst readline = require('readline');\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.on('line', (inputLine) => {\n    const solution = new Solution();\n    const strsMatch = inputLine.match(/strs = \\[(.*?)\\]/);\n    let strs = [];\n    if (strsMatch) {\n            const strsStr = strsMatch[1];\n            const matches = strsStr.match(/\"([^\"]*)\"/g);\n            if (matches) {\n                    strs = matches.map(s => s.replace(/\"/g, ''));\n                }\n            }\n\n            const result = solution.longestCommonPrefix(strs);\n            console.log(`\"${result}\"`);\n\n            rl.close();\n        });",
+    "java": "import java.util.*;\n\nclass Solution {\n        public String longestCommonPrefix(String[] strs) {\n            // Write your solution here\n            return \"\";\n\n        }\n\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Solution solution = new Solution();\n        Scanner scanner = new Scanner(System.in);\n\n        String inputLine = scanner.nextLine();\n\n        List<String> strsList = new ArrayList<>();\n        int strsStart = inputLine.indexOf(\"strs = [\");\n        if (strsStart != -1) {\n                strsStart += 8;\n                int strsEnd = inputLine.indexOf(']', strsStart);\n                if (strsEnd != -1) {\n                        String arrayContent = inputLine.substring(strsStart, strsEnd);\n                        int pos = 0;\n                        while (pos < arrayContent.length()) {\n                                if (arrayContent.charAt(pos) == '\\\"') {\n                                        pos++;\n                                        int strEnd = arrayContent.indexOf('\\\"', pos);\n                                        if (strEnd != -1) {\n                                                strsList.add(arrayContent.substring(pos, strEnd));\n                                                pos = strEnd + 1;\n                                            } else break;\n                                        } else pos++;\n                                    }\n                                }\n                            }\n\n                            String[] strs = strsList.toArray(new String[0]);\n                            String result = solution.longestCommonPrefix(strs);\n                            System.out.println(\"\\\"\" + result + \"\\\"\");\n\n                            scanner.close();\n                        }\n                    }"
+  }
+}
